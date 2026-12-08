@@ -7,23 +7,29 @@
   "views": [
     {
       "path": "alarms",
-      "title": "Wecker",
+      "title": "Wecker-Uhr",
       "icon": "mdi:alarm",
       "max_columns": 1,
       "sections": [
         {
           "cards": [
             {
-              "type": "plugin:snooze-screensaver/alarm-list",
+              "type": "plugin:snooze-screensaver/alarm-clock",
+              "entity": "@weather.0",
               "clock": "albert",
               "grid_options": {
                 "columns": 12,
-                "rows": 6
+                "rows": 10
               }
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "slots": {
+    "weather": {
+      "domain": "weather"
+    }
+  }
 }

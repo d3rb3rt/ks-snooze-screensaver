@@ -1,0 +1,127 @@
+{
+  "type": "column",
+  "fill": true,
+  "gap": 0,
+  "children": [
+    {
+      "type": "row",
+      "align": "start",
+      "children": [
+        {
+          "type": "column",
+          "width": 90,
+          "align": "start",
+          "visible": "=contains(str(state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm')), 'T')",
+          "children": [
+            {
+              "type": "text",
+              "text": "=upper(date(state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm'), 'EEE'))",
+              "size": 17,
+              "weight": "semibold",
+              "color": "skin.muted",
+              "spacing": 3
+            },
+            {
+              "type": "text",
+              "text": "=time(state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm'))",
+              "size": 20,
+              "color": "#4cc38a"
+            }
+          ]
+        },
+        {
+          "type": "spacer",
+          "size": "=contains(str(state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm')), 'T') ? 0 : 90"
+        },
+        {
+          "type": "text",
+          "flex": 1,
+          "align": "center",
+          "size": 21,
+          "color": "skin.text",
+          "text": "=date(now.iso, 'EEEE, dd. MMMM')"
+        },
+        {
+          "type": "row",
+          "width": 90,
+          "justify": "end",
+          "gap": 4,
+          "align": "center",
+          "children": [
+            {
+              "type": "icon",
+              "icon": "=entity.icon ?? 'mdi:weather-cloudy'",
+              "size": 24,
+              "color": "#9db4cc",
+              "visible": "=entity != null"
+            },
+            {
+              "type": "text",
+              "size": 22,
+              "text": "=entity.attributes.temperature != null ? round(entity.attributes.temperature) + '°' : ''"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "flex": 1,
+      "align": "center",
+      "child": {
+        "type": "text",
+        "size": 130,
+        "weight": "medium",
+        "align": "center",
+        "text": "=pad(now.hour, 2) + ':' + pad(now.minute, 2)"
+      }
+    },
+    {
+      "type": "repeat",
+      "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'alarms') ?? []).slice(0, 3)",
+      "as": "al",
+      "direction": "row",
+      "gap": 14,
+      "template": {
+        "type": "box",
+        "width": 150,
+        "height": 92,
+        "radius": 46,
+        "border_width": "=al.on ? 1.5 : 0",
+        "border": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : 'transparent'",
+        "fill": "=al.on ? alpha(len(al.days) > 0 ? '#4cc38a' : '#5aa9e6', 0.15) : '#2c2c2c'",
+        "tap": {
+          "action": "perform-action",
+          "perform_action": "script.ks_alarm_umschalten",
+          "data": {
+            "clock": "=config.clock",
+            "id": "=al.id"
+          }
+        },
+        "child": {
+          "type": "column",
+          "justify": "center",
+          "align": "center",
+          "gap": 2,
+          "children": [
+            {
+              "type": "text",
+              "text": "=al.time",
+              "size": 28,
+              "color": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : skin.muted",
+              "align": "center"
+            },
+            {
+              "type": "text",
+              "text": "=al.label ?? ''",
+              "size": 15,
+              "color": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : skin.muted",
+              "align": "center",
+              "max_lines": 1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
