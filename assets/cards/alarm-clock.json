@@ -60,7 +60,6 @@
             {
               "type": "row",
               "flex": 1,
-              "align": "start",
               "children": [
                 {
                   "type": "spacer",
