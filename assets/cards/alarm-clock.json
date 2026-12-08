@@ -62,163 +62,225 @@
               "flex": 1,
               "children": [
                 {
-                  "type": "spacer",
-                  "size": 6
-                },
+                  "type": "repeat",
+                  "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
+                  "as": "rw",
+                  "gap": 2,
+                  "template": {
+                    "type": "column",
+                    "gap": 0,
+                    "tap": {
+                      "action": "perform-action",
+                      "perform_action": "script.ks_alarm_bearbeiten",
+                      "data": {
+                        "clock": "=config.clock",
+                        "id": "=rw.id",
+                        "menue": true,
+                        "datum": "=rw.d"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "box",
+                        "height": 1,
+                        "fill": "rgba(255,255,255,0.18)",
+                        "visible": "=rw.sep"
+                      },
+                      {
+                        "type": "text",
+                        "text": "=rw.hdr ? rw.wd : ''",
+                        "size": 15,
+                        "color": "skin.muted"
+                      },
+                      {
+                        "type": "stack",
+                        "width": 62,
+                        "height": 30,
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "=rw.v",
+                            "size": 22,
+                            "color": "=rw.c"
+                          },
+                          {
+                            "type": "box",
+                            "height": 2,
+                            "fill": "=rw.c",
+                            "visible": "=rw.s",
+                            "position": {
+                              "left": 0,
+                              "top": 15
+                            },
+                            "width": 62
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "flex": 1,
+              "children": [
+                {
+                  "type": "repeat",
+                  "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
+                  "as": "rw",
+                  "gap": 2,
+                  "template": {
+                    "type": "row",
+                    "gap": 6,
+                    "tap": {
+                      "action": "perform-action",
+                      "perform_action": "script.ks_alarm_bearbeiten",
+                      "data": {
+                        "clock": "=config.clock",
+                        "id": "=rw.id",
+                        "menue": true,
+                        "datum": "=rw.d"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "=rw.wd",
+                        "size": 12,
+                        "color": "skin.muted"
+                      },
+                      {
+                        "type": "stack",
+                        "width": 50,
+                        "height": 27,
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "=rw.v",
+                            "size": 19,
+                            "color": "=rw.c"
+                          },
+                          {
+                            "type": "box",
+                            "height": 2,
+                            "fill": "=rw.c",
+                            "visible": "=rw.s",
+                            "position": {
+                              "left": 0,
+                              "top": 13
+                            },
+                            "width": 50
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "flex": 1,
+              "children": [
                 {
                   "type": "column",
                   "gap": 0,
-                  "width": 84,
+                  "visible": "=!attr('sensor.wecker_uhr_' + config.clock, 'rows_compact')",
                   "children": [
                     {
-                      "type": "column",
-                      "gap": 0,
-                      "visible": "=!attr('sensor.wecker_uhr_' + config.clock, 'rows_compact')",
-                      "children": [
-                        {
-                          "type": "repeat",
-                          "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
-                          "as": "rw",
-                          "gap": 0,
-                          "template": {
-                            "type": "column",
-                            "gap": 0,
-                            "tap": {
-                              "action": "perform-action",
-                              "perform_action": "script.ks_alarm_bearbeiten",
-                              "data": {
-                                "clock": "=config.clock",
-                                "id": "=rw.id",
-                                "menue": true,
-                                "datum": "=rw.d"
-                              }
-                            },
-                            "children": [
-                              {
-                                "type": "box",
-                                "height": 1,
-                                "fill": "rgba(255,255,255,0.18)",
-                                "visible": "=rw.sep"
-                              },
-                              {
-                                "type": "text",
-                                "text": "=rw.hdr ? rw.wd : ''",
-                                "size": 15,
-                                "color": "skin.muted"
-                              },
-                              {
-                                "type": "stack",
-                                "width": 62,
-                                "height": 30,
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "text": "=rw.v",
-                                    "size": 22,
-                                    "color": "=rw.c"
-                                  },
-                                  {
-                                    "type": "box",
-                                    "height": 2,
-                                    "fill": "=rw.c",
-                                    "visible": "=rw.s",
-                                    "position": {
-                                      "left": 0,
-                                      "top": 15
-                                    },
-                                    "width": 62
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "column",
-                      "gap": 0,
-                      "visible": "=!!attr('sensor.wecker_uhr_' + config.clock, 'rows_compact')",
-                      "children": [
-                        {
-                          "type": "repeat",
-                          "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
-                          "as": "rw",
-                          "gap": 0,
-                          "template": {
-                            "type": "row",
-                            "gap": 6,
-                            "tap": {
-                              "action": "perform-action",
-                              "perform_action": "script.ks_alarm_bearbeiten",
-                              "data": {
-                                "clock": "=config.clock",
-                                "id": "=rw.id",
-                                "menue": true,
-                                "datum": "=rw.d"
-                              }
-                            },
-                            "children": [
-                              {
-                                "type": "text",
-                                "text": "=rw.wd",
-                                "size": 12,
-                                "color": "skin.muted"
-                              },
-                              {
-                                "type": "stack",
-                                "width": 50,
-                                "height": 27,
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "text": "=rw.v",
-                                    "size": 19,
-                                    "color": "=rw.c"
-                                  },
-                                  {
-                                    "type": "box",
-                                    "height": 2,
-                                    "fill": "=rw.c",
-                                    "visible": "=rw.s",
-                                    "position": {
-                                      "left": 0,
-                                      "top": 13
-                                    },
-                                    "width": 50
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        }
-                      ]
+                      "type": "repeat",
+                      "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
+                      "as": "rw",
+                      "gap": 2,
+                      "template": {
+                        "type": "text",
+                        "text": "=rw.v",
+                        "size": 14
+                      }
                     }
                   ]
-                },
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "flex": 1,
+              "children": [
                 {
-                  "type": "box",
-                  "flex": 1,
-                  "align": "center",
-                  "tap": {
-                    "action": "perform-action",
-                    "perform_action": "script.ks_alarm_bearbeiten",
-                    "data": {
-                      "clock": "=config.clock",
-                      "id": "new"
+                  "type": "column",
+                  "gap": 0,
+                  "visible": "=!!attr('sensor.wecker_uhr_' + config.clock, 'rows_compact')",
+                  "children": [
+                    {
+                      "type": "repeat",
+                      "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
+                      "as": "rw",
+                      "gap": 2,
+                      "template": {
+                        "type": "text",
+                        "text": "=rw.v",
+                        "size": 14
+                      }
                     }
-                  },
-                  "child": {
-                    "type": "text",
-                    "size": 96,
-                    "weight": "medium",
-                    "align": "center",
-                    "text": "=pad(now.hour, 2) + ':' + pad(now.minute, 2)"
-                  }
-                },
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "flex": 1,
+              "children": [
                 {
-                  "type": "spacer",
-                  "size": 90
+                  "type": "repeat",
+                  "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
+                  "as": "rw",
+                  "gap": 2,
+                  "template": {
+                    "type": "text",
+                    "text": "=rw.v",
+                    "size": 14,
+                    "tap": {
+                      "action": "perform-action",
+                      "perform_action": "script.ks_alarm_bearbeiten",
+                      "data": {
+                        "clock": "=config.clock",
+                        "id": "=rw.id",
+                        "menue": true,
+                        "datum": "=rw.d"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "flex": 1,
+              "children": [
+                {
+                  "type": "repeat",
+                  "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
+                  "as": "rw",
+                  "gap": 2,
+                  "template": {
+                    "type": "column",
+                    "gap": 0,
+                    "children": [
+                      {
+                        "type": "box",
+                        "height": 1,
+                        "fill": "rgba(255,255,255,0.18)",
+                        "visible": "=rw.sep"
+                      },
+                      {
+                        "type": "text",
+                        "text": "=rw.hdr ? rw.wd : ''",
+                        "size": 14,
+                        "color": "skin.muted"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -352,10 +414,6 @@
                   }
                 }
               ]
-            },
-            {
-              "type": "spacer",
-              "size": 10
             }
           ]
         }
