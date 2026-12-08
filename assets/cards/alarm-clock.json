@@ -66,8 +66,46 @@
                   "size": 6
                 },
                 {
-                  "type": "spacer",
-                  "size": 84
+                  "type": "column",
+                  "gap": 0,
+                  "width": 84,
+                  "children": [
+                    {
+                      "type": "repeat",
+                      "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
+                      "as": "item",
+                      "direction": "column",
+                      "gap": 0,
+                      "template": {
+                        "type": "column",
+                        "gap": 0,
+                        "tap": {
+                          "action": "perform-action",
+                          "perform_action": "script.ks_alarm_bearbeiten",
+                          "data": {
+                            "clock": "=config.clock",
+                            "id": "=item.id",
+                            "menue": true,
+                            "datum": "=item.date"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "=item.hdr ? item.wd : ''",
+                            "size": 15,
+                            "color": "skin.muted"
+                          },
+                          {
+                            "type": "text",
+                            "text": "=item.v",
+                            "size": 22,
+                            "color": "=item.c"
+                          }
+                        ]
+                      }
+                    }
+                  ]
                 },
                 {
                   "type": "box",
