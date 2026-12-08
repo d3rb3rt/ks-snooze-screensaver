@@ -3,7 +3,7 @@
   "children": [
     {
       "type": "stack",
-      "visible": "=state('input_boolean.ks_alarm_menue' + (config.clock == 'albert' ? '' : '_' + config.clock)) != 'on'",
+      "visible": "=state('input_boolean.ks_alarm_menue' + (config.clock == 'albert' ? '' : '_' + config.clock)) != 'on' && state('input_boolean.ks_alarm_editor' + (config.clock == 'albert' ? '' : '_' + config.clock)) != 'on'",
       "children": [
         {
           "type": "column",
@@ -434,6 +434,651 @@
             }
           ]
         }
+      }
+    },
+    {
+      "type": "box",
+      "visible": "=state('input_boolean.ks_alarm_editor' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on'",
+      "padding": 12,
+      "child": {
+        "type": "column",
+        "fill": true,
+        "gap": 6,
+        "children": [
+          {
+            "type": "row",
+            "align": "center",
+            "gap": 8,
+            "children": [
+              {
+                "type": "text",
+                "text": "=state('input_text.ks_wecker_name' + (config.clock == 'albert' ? '' : '_' + config.clock))",
+                "size": 24,
+                "color": "#d6d6d6",
+                "flex": 1
+              },
+              {
+                "type": "box",
+                "width": 44,
+                "height": 44,
+                "radius": 22,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.turn_off",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_editor' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:close",
+                  "size": 24,
+                  "color": "#aaaaaa"
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": 8,
+            "children": [
+              {
+                "type": "box",
+                "width": 54,
+                "height": 54,
+                "radius": 27,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schritt",
+                  "data": {
+                    "clock": "=config.clock",
+                    "feld": "stunde",
+                    "delta": -1
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:minus",
+                  "size": 26,
+                  "color": "#f2f2f2"
+                }
+              },
+              {
+                "type": "text",
+                "text": "=state('input_select.ks_alarm_stunde' + (config.clock == 'albert' ? '' : '_' + config.clock))",
+                "size": 78,
+                "weight": "light",
+                "color": "#f2f2f2",
+                "align": "center"
+              },
+              {
+                "type": "box",
+                "width": 54,
+                "height": 54,
+                "radius": 27,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schritt",
+                  "data": {
+                    "clock": "=config.clock",
+                    "feld": "stunde",
+                    "delta": 1
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:plus",
+                  "size": 26,
+                  "color": "#f2f2f2"
+                }
+              },
+              {
+                "type": "spacer",
+                "size": 18
+              },
+              {
+                "type": "box",
+                "width": 54,
+                "height": 54,
+                "radius": 27,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schritt",
+                  "data": {
+                    "clock": "=config.clock",
+                    "feld": "minute",
+                    "delta": -1
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:minus",
+                  "size": 26,
+                  "color": "#f2f2f2"
+                }
+              },
+              {
+                "type": "text",
+                "text": "=state('input_select.ks_alarm_minute' + (config.clock == 'albert' ? '' : '_' + config.clock))",
+                "size": 78,
+                "weight": "light",
+                "color": "#f2f2f2",
+                "align": "center"
+              },
+              {
+                "type": "box",
+                "width": 54,
+                "height": 54,
+                "radius": 27,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schritt",
+                  "data": {
+                    "clock": "=config.clock",
+                    "feld": "minute",
+                    "delta": 1
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:plus",
+                  "size": 26,
+                  "color": "#f2f2f2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "justify": "center",
+            "gap": 6,
+            "children": [
+              {
+                "type": "box",
+                "width": 62,
+                "height": 42,
+                "radius": 14,
+                "align": "center",
+                "fill": "=state('input_boolean.ks_alarm_tag_1' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
+                "border_width": 1.5,
+                "border": "=state('input_boolean.ks_alarm_tag_1' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : 'transparent'",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.toggle",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_tag_1' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "text",
+                  "text": "Mo",
+                  "size": 18,
+                  "color": "=state('input_boolean.ks_alarm_tag_1' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : '#f2f2f2'",
+                  "align": "center"
+                }
+              },
+              {
+                "type": "box",
+                "width": 62,
+                "height": 42,
+                "radius": 14,
+                "align": "center",
+                "fill": "=state('input_boolean.ks_alarm_tag_2' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
+                "border_width": 1.5,
+                "border": "=state('input_boolean.ks_alarm_tag_2' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : 'transparent'",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.toggle",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_tag_2' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "text",
+                  "text": "Di",
+                  "size": 18,
+                  "color": "=state('input_boolean.ks_alarm_tag_2' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : '#f2f2f2'",
+                  "align": "center"
+                }
+              },
+              {
+                "type": "box",
+                "width": 62,
+                "height": 42,
+                "radius": 14,
+                "align": "center",
+                "fill": "=state('input_boolean.ks_alarm_tag_3' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
+                "border_width": 1.5,
+                "border": "=state('input_boolean.ks_alarm_tag_3' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : 'transparent'",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.toggle",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_tag_3' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "text",
+                  "text": "Mi",
+                  "size": 18,
+                  "color": "=state('input_boolean.ks_alarm_tag_3' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : '#f2f2f2'",
+                  "align": "center"
+                }
+              },
+              {
+                "type": "box",
+                "width": 62,
+                "height": 42,
+                "radius": 14,
+                "align": "center",
+                "fill": "=state('input_boolean.ks_alarm_tag_4' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
+                "border_width": 1.5,
+                "border": "=state('input_boolean.ks_alarm_tag_4' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : 'transparent'",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.toggle",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_tag_4' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "text",
+                  "text": "Do",
+                  "size": 18,
+                  "color": "=state('input_boolean.ks_alarm_tag_4' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : '#f2f2f2'",
+                  "align": "center"
+                }
+              },
+              {
+                "type": "box",
+                "width": 62,
+                "height": 42,
+                "radius": 14,
+                "align": "center",
+                "fill": "=state('input_boolean.ks_alarm_tag_5' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
+                "border_width": 1.5,
+                "border": "=state('input_boolean.ks_alarm_tag_5' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : 'transparent'",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.toggle",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_tag_5' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "text",
+                  "text": "Fr",
+                  "size": 18,
+                  "color": "=state('input_boolean.ks_alarm_tag_5' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : '#f2f2f2'",
+                  "align": "center"
+                }
+              },
+              {
+                "type": "box",
+                "width": 62,
+                "height": 42,
+                "radius": 14,
+                "align": "center",
+                "fill": "=state('input_boolean.ks_alarm_tag_6' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
+                "border_width": 1.5,
+                "border": "=state('input_boolean.ks_alarm_tag_6' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : 'transparent'",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.toggle",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_tag_6' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "text",
+                  "text": "Sa",
+                  "size": 18,
+                  "color": "=state('input_boolean.ks_alarm_tag_6' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : '#f2f2f2'",
+                  "align": "center"
+                }
+              },
+              {
+                "type": "box",
+                "width": 62,
+                "height": 42,
+                "radius": 14,
+                "align": "center",
+                "fill": "=state('input_boolean.ks_alarm_tag_0' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
+                "border_width": 1.5,
+                "border": "=state('input_boolean.ks_alarm_tag_0' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : 'transparent'",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.toggle",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_tag_0' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "text",
+                  "text": "So",
+                  "size": 18,
+                  "color": "=state('input_boolean.ks_alarm_tag_0' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : '#f2f2f2'",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "justify": "center",
+            "gap": 10,
+            "children": [
+              {
+                "type": "box",
+                "width": 200,
+                "height": 52,
+                "radius": 16,
+                "fill": "=state('input_boolean.ks_alarm_feiertag' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.18)' : 'rgba(255,255,255,0.09)'",
+                "border_width": 1.5,
+                "border": "=state('input_boolean.ks_alarm_feiertag' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : 'transparent'",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.toggle",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_feiertag' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:calendar-star",
+                      "size": 22,
+                      "color": "=state('input_boolean.ks_alarm_feiertag' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : '#f2f2f2'"
+                    },
+                    {
+                      "type": "text",
+                      "text": "An Feiertagen aus",
+                      "size": 17,
+                      "color": "=state('input_boolean.ks_alarm_feiertag' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : '#f2f2f2'"
+                    }
+                  ]
+                },
+                "visible": "=state('input_boolean.ks_alarm_tag_0' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' || state('input_boolean.ks_alarm_tag_1' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' || state('input_boolean.ks_alarm_tag_2' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' || state('input_boolean.ks_alarm_tag_3' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' || state('input_boolean.ks_alarm_tag_4' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' || state('input_boolean.ks_alarm_tag_5' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' || state('input_boolean.ks_alarm_tag_6' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on'"
+              },
+              {
+                "type": "box",
+                "width": 170,
+                "height": 52,
+                "radius": 16,
+                "fill": "rgba(255,255,255,0.09)",
+                "border_width": 1.5,
+                "border": "transparent",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_aktion",
+                  "data": {
+                    "clock": "=config.clock"
+                  }
+                },
+                "child": {
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:calendar-remove",
+                      "size": 22,
+                      "color": "#f2f2f2"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Einmal ändern",
+                      "size": 17,
+                      "color": "#f2f2f2"
+                    }
+                  ]
+                },
+                "visible": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[state('input_select.ks_alarm_id' + (config.clock == 'albert' ? '' : '_' + config.clock))].repeat"
+              }
+            ]
+          },
+          {
+            "type": "spacer",
+            "flex": 1
+          },
+          {
+            "type": "row",
+            "justify": "center",
+            "gap": 10,
+            "children": [
+              {
+                "type": "box",
+                "width": 130,
+                "height": 52,
+                "radius": 16,
+                "fill": "rgba(255,255,255,0.09)",
+                "border_width": 1.5,
+                "border": "transparent",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.turn_on",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_loeschen_frage' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:delete-outline",
+                      "size": 22,
+                      "color": "#ee7770"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Löschen",
+                      "size": 17,
+                      "color": "#ee7770"
+                    }
+                  ]
+                },
+                "visible": "=state('input_select.ks_alarm_id' + (config.clock == 'albert' ? '' : '_' + config.clock)) != 'new'"
+              },
+              {
+                "type": "box",
+                "width": 170,
+                "height": 52,
+                "radius": 16,
+                "fill": "rgba(255,255,255,0.09)",
+                "border_width": 1.5,
+                "border": "transparent",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_speichern",
+                  "data": {
+                    "clock": "=config.clock",
+                    "on": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[state('input_select.ks_alarm_id' + (config.clock == 'albert' ? '' : '_' + config.clock))].on ? false : true"
+                  }
+                },
+                "child": {
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[state('input_select.ks_alarm_id' + (config.clock == 'albert' ? '' : '_' + config.clock))].on ? 'mdi:pause' : 'mdi:alarm-check'",
+                      "size": 22,
+                      "color": "#f2f2f2"
+                    },
+                    {
+                      "type": "text",
+                      "text": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[state('input_select.ks_alarm_id' + (config.clock == 'albert' ? '' : '_' + config.clock))].on ? 'Pausieren' : 'Aktivieren'",
+                      "size": 17,
+                      "color": "#f2f2f2"
+                    }
+                  ]
+                },
+                "visible": "=state('input_select.ks_alarm_id' + (config.clock == 'albert' ? '' : '_' + config.clock)) != 'new'"
+              },
+              {
+                "type": "box",
+                "width": 170,
+                "height": 52,
+                "radius": 16,
+                "fill": "rgba(76,195,138,0.18)",
+                "border_width": 1.5,
+                "border": "#4cc38a",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_speichern",
+                  "data": {
+                    "clock": "=config.clock"
+                  }
+                },
+                "child": {
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:content-save",
+                      "size": 22,
+                      "color": "#4cc38a"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Speichern",
+                      "size": 17,
+                      "color": "#4cc38a"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "visible": "=state('input_boolean.ks_alarm_loeschen_frage' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on'",
+      "fill": "rgba(0,0,0,0.88)",
+      "align": "center",
+      "child": {
+        "type": "column",
+        "justify": "center",
+        "align": "center",
+        "gap": 18,
+        "children": [
+          {
+            "type": "text",
+            "text": "Wecker löschen?",
+            "size": 30,
+            "color": "#f2f2f2",
+            "align": "center"
+          },
+          {
+            "type": "row",
+            "justify": "center",
+            "gap": 16,
+            "children": [
+              {
+                "type": "box",
+                "width": 150,
+                "height": 52,
+                "radius": 16,
+                "fill": "rgba(255,255,255,0.09)",
+                "border_width": 1.5,
+                "border": "transparent",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.turn_off",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_loeschen_frage' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:close",
+                      "size": 22,
+                      "color": "#f2f2f2"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Nein",
+                      "size": 17,
+                      "color": "#f2f2f2"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "box",
+                "width": 190,
+                "height": 52,
+                "radius": 16,
+                "fill": "rgba(229,83,75,0.2)",
+                "border_width": 1.5,
+                "border": "#e5534b",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_loeschen",
+                  "data": {
+                    "clock": "=config.clock"
+                  }
+                },
+                "child": {
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:delete",
+                      "size": 22,
+                      "color": "#ee7770"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Ja, löschen",
+                      "size": 17,
+                      "color": "#ee7770"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       }
     }
   ]
