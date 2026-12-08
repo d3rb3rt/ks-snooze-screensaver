@@ -70,7 +70,7 @@
       "align": "center",
       "child": {
         "type": "text",
-        "size": 108,
+        "size": 96,
         "weight": "medium",
         "align": "center",
         "text": "=pad(now.hour, 2) + ':' + pad(now.minute, 2)"
@@ -89,7 +89,7 @@
           "template": {
             "type": "box",
             "width": 150,
-            "height": 88,
+            "height": 80,
             "radius": 46,
             "border_width": "=al.on ? 1.5 : 0",
             "border": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : 'transparent'",
@@ -109,11 +109,33 @@
               "gap": 2,
               "children": [
                 {
-                  "type": "text",
-                  "text": "=al.time",
-                  "size": 28,
-                  "color": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : skin.muted",
-                  "align": "center"
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 3,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:arrow-up-bold",
+                      "size": 18,
+                      "color": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : skin.muted",
+                      "visible": "=len(al.days) > 0"
+                    },
+                    {
+                      "type": "text",
+                      "text": "=al.time",
+                      "size": 28,
+                      "color": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : skin.muted",
+                      "align": "center"
+                    },
+                    {
+                      "type": "icon",
+                      "icon": "mdi:arrow-down-bold",
+                      "size": 18,
+                      "color": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : skin.muted",
+                      "visible": "=len(al.days) > 0"
+                    }
+                  ]
                 },
                 {
                   "type": "text",
