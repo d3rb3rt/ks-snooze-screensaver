@@ -86,7 +86,7 @@
                             "clock": "=config.clock",
                             "id": "=rw.id",
                             "menue": true,
-                            "datum": "=rw.date"
+                            "datum": "=rw['date']"
                           }
                         },
                         "children": [
