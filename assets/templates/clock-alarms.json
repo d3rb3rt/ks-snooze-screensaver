@@ -16,7 +16,7 @@
             {
               "type": "plugin:snooze-screensaver/alarm-clock",
               "entity": "@weather.0",
-              "alarm": "sensor.wecker_uhr_albert",
+              "alarm": "@alarm.0",
               "grid_options": {
                 "columns": 12,
                 "rows": 6
@@ -30,6 +30,9 @@
   "slots": {
     "weather": {
       "domain": "weather"
+    },
+    "alarm": {
+      "domain": "sensor"
     }
   }
 }
