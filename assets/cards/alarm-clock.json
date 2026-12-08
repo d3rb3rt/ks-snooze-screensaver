@@ -1,5 +1,8 @@
 {
   "type": "stack",
+  "tap": {
+    "action": "none"
+  },
   "children": [
     {
       "type": "stack",
