@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "snooze-screensaver",
   "name": "Snooze Screensaver",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
-  "minAppVersion": "2026.11.30",
+  "minAppVersion": "2026.12.3",
   "entryClass": "me.jxl.kiosk.plugins.snoozescreensaver.SnoozeScreensaverPlugin",
   "description": "While an alarm rings, a black screen shows the time, the snooze count and a hint; a tap anywhere snoozes. While snoozed the screen stays, shows when the alarm rings again and a Stop alarm button; only that button reacts. A short key press snoozes, holding a stop key always stops. Right after a snooze inputs are ignored for a short pause. Counts and limits snoozes and says a short text after each step. Works without Home Assistant; speech uses KS's alarm voice or, with its own volume, a Home Assistant action. Needs the Clock or Weather Mood screensaver with Let alarms take over: KS's own alarm screen covers plugin overlays.",
   "author": "d3rb3rt",
@@ -15,7 +15,9 @@
     "host.read",
     "host.control",
     "entities",
-    "ha"
+    "ha",
+    "dashboard.card",
+    "dashboard.template"
   ],
   "settings": [
     {
@@ -194,5 +196,45 @@
       "group": "Speech",
       "description": "Percent of the alarm volume with the KS alarm voice (needs KS 2026.11.31, else alarm volume). With Home Assistant: announce volume. 0 changes nothing."
     }
-  ]
+  ],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "alarm-list",
+        "name": "Wecker-Liste",
+        "description": "Alarme der Uhr mit Schalter (aus sensor.wecker_uhr_*).",
+        "icon": "mdi:alarm",
+        "group": "information",
+        "template": "cards/alarm-list.json",
+        "size": {
+          "columns": 12,
+          "rows": 6
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Wecker-Sensor",
+            "domains": [
+              "sensor"
+            ]
+          },
+          {
+            "key": "clock",
+            "type": "text",
+            "name": "Uhr (albert oder natascha)",
+            "default": "albert"
+          }
+        ]
+      }
+    ],
+    "templates": [
+      {
+        "key": "clock-alarms",
+        "name": "Wecker-Seite",
+        "description": "Wecker-Liste für die Smart Clock.",
+        "template": "templates/clock-alarms.json"
+      }
+    ]
+  }
 }

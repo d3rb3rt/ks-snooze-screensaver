@@ -1,0 +1,27 @@
+{
+  "icon": "mdi:alarm",
+  "screen": [533, 320],
+  "slots": {
+    "alarms": {"domain": "sensor", "match": ["wecker_uhr"]}
+  },
+  "views": [
+    {
+      "path": "alarms",
+      "title": "Wecker",
+      "icon": "mdi:alarm",
+      "max_columns": 1,
+      "sections": [
+        {
+          "cards": [
+            {
+              "type": "plugin:snooze-screensaver/alarm-list",
+              "entity": "@alarms.0",
+              "clock": "albert",
+              "grid_options": {"columns": 12, "rows": 6}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
