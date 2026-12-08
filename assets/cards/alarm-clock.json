@@ -857,6 +857,49 @@
             ]
           },
           {
+            "type": "row",
+            "justify": "center",
+            "children": [
+              {
+                "type": "box",
+                "width": 240,
+                "height": 44,
+                "radius": 14,
+                "fill": "rgba(255,255,255,0.09)",
+                "border_width": 1.5,
+                "border": "transparent",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schlummer_dauer",
+                  "data": {
+                    "clock": "=config.clock",
+                    "aktion": "oeffnen"
+                  }
+                },
+                "child": {
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:alarm-snooze",
+                      "size": 22,
+                      "color": "#f2f2f2"
+                    },
+                    {
+                      "type": "text",
+                      "text": "='Schlummern: ' + (attr('sensor.wecker_uhr_' + config.clock, 'snooze_minutes') ?? '–') + ' min'",
+                      "size": 17,
+                      "color": "#f2f2f2"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
             "type": "spacer",
             "flex": 1
           },
@@ -953,6 +996,393 @@
                   "perform_action": "script.ks_alarm_speichern",
                   "data": {
                     "clock": "=config.clock"
+                  }
+                },
+                "child": {
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:content-save",
+                      "size": 22,
+                      "color": "#4cc38a"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Speichern",
+                      "size": 17,
+                      "color": "#4cc38a"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "visible": "=state('input_boolean.ks_alarm_einmal' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on'",
+      "fill": "#212225",
+      "padding": 8,
+      "child": {
+        "type": "column",
+        "fill": true,
+        "gap": 4,
+        "children": [
+          {
+            "type": "row",
+            "align": "center",
+            "children": [
+              {
+                "type": "column",
+                "flex": 1,
+                "gap": 0,
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Einmalig ändern",
+                    "size": 22,
+                    "color": "#d6d6d6"
+                  },
+                  {
+                    "type": "text",
+                    "text": "='sonst ' + (attr('sensor.wecker_uhr_' + config.clock, 'marks')[state('input_select.ks_alarm_id' + (config.clock == 'albert' ? '' : '_' + config.clock))]).time",
+                    "size": 15,
+                    "color": "#a9a9a9"
+                  }
+                ]
+              },
+              {
+                "type": "box",
+                "width": 40,
+                "height": 40,
+                "radius": 20,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "input_boolean.turn_off",
+                  "data": {
+                    "entity_id": "='input_boolean.ks_alarm_einmal' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:close",
+                  "size": 24,
+                  "color": "#aaaaaa"
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": 8,
+            "children": [
+              {
+                "type": "box",
+                "width": 46,
+                "height": 46,
+                "radius": 23,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schritt",
+                  "data": {
+                    "clock": "=config.clock",
+                    "feld": "stunde",
+                    "delta": -1
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:minus",
+                  "size": 26,
+                  "color": "#f2f2f2"
+                }
+              },
+              {
+                "type": "text",
+                "text": "=state('input_select.ks_alarm_stunde' + (config.clock == 'albert' ? '' : '_' + config.clock))",
+                "size": 62,
+                "weight": "light",
+                "color": "#f2f2f2",
+                "align": "center"
+              },
+              {
+                "type": "box",
+                "width": 46,
+                "height": 46,
+                "radius": 23,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schritt",
+                  "data": {
+                    "clock": "=config.clock",
+                    "feld": "stunde",
+                    "delta": 1
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:plus",
+                  "size": 26,
+                  "color": "#f2f2f2"
+                }
+              },
+              {
+                "type": "spacer",
+                "size": 18
+              },
+              {
+                "type": "box",
+                "width": 46,
+                "height": 46,
+                "radius": 23,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schritt",
+                  "data": {
+                    "clock": "=config.clock",
+                    "feld": "minute",
+                    "delta": -1
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:minus",
+                  "size": 26,
+                  "color": "#f2f2f2"
+                }
+              },
+              {
+                "type": "text",
+                "text": "=state('input_select.ks_alarm_minute' + (config.clock == 'albert' ? '' : '_' + config.clock))",
+                "size": 62,
+                "weight": "light",
+                "color": "#f2f2f2",
+                "align": "center"
+              },
+              {
+                "type": "box",
+                "width": 46,
+                "height": 46,
+                "radius": 23,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schritt",
+                  "data": {
+                    "clock": "=config.clock",
+                    "feld": "minute",
+                    "delta": 1
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:plus",
+                  "size": 26,
+                  "color": "#f2f2f2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "spacer",
+            "flex": 1
+          },
+          {
+            "type": "row",
+            "justify": "center",
+            "children": [
+              {
+                "type": "box",
+                "width": 240,
+                "height": 44,
+                "radius": 14,
+                "fill": "rgba(76,195,138,0.18)",
+                "border_width": 1.5,
+                "border": "#4cc38a",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_einmal_speichern",
+                  "data": {
+                    "clock": "=config.clock"
+                  }
+                },
+                "child": {
+                  "type": "row",
+                  "justify": "center",
+                  "align": "center",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:content-save",
+                      "size": 22,
+                      "color": "#4cc38a"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Speichern",
+                      "size": 17,
+                      "color": "#4cc38a"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "visible": "=state('input_boolean.ks_alarm_schlummer_dauer' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on'",
+      "fill": "#212225",
+      "padding": 10,
+      "child": {
+        "type": "column",
+        "fill": true,
+        "gap": 6,
+        "children": [
+          {
+            "type": "row",
+            "align": "center",
+            "children": [
+              {
+                "type": "text",
+                "text": "Schlummerdauer",
+                "size": 24,
+                "color": "#d6d6d6",
+                "flex": 1
+              },
+              {
+                "type": "box",
+                "width": 40,
+                "height": 40,
+                "radius": 20,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schlummer_dauer",
+                  "data": {
+                    "clock": "=config.clock",
+                    "aktion": "schliessen"
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:close",
+                  "size": 24,
+                  "color": "#aaaaaa"
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": 26,
+            "children": [
+              {
+                "type": "box",
+                "width": 76,
+                "height": 76,
+                "radius": 20,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schlummer_dauer",
+                  "data": {
+                    "clock": "=config.clock",
+                    "aktion": "minus"
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:minus",
+                  "size": 36,
+                  "color": "#f2f2f2"
+                }
+              },
+              {
+                "type": "text",
+                "text": "=state('input_select.ks_alarm_schlummer_minuten' + (config.clock == 'albert' ? '' : '_' + config.clock)) + ' min'",
+                "size": 64,
+                "weight": "light",
+                "color": "#4cc38a",
+                "align": "center"
+              },
+              {
+                "type": "box",
+                "width": 76,
+                "height": 76,
+                "radius": 20,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schlummer_dauer",
+                  "data": {
+                    "clock": "=config.clock",
+                    "aktion": "plus"
+                  }
+                },
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:plus",
+                  "size": 36,
+                  "color": "#f2f2f2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Gilt für alle Wecker dieser Uhr",
+            "size": 15,
+            "color": "#a9a9a9",
+            "align": "center"
+          },
+          {
+            "type": "spacer",
+            "flex": 1
+          },
+          {
+            "type": "row",
+            "justify": "center",
+            "children": [
+              {
+                "type": "box",
+                "width": 240,
+                "height": 44,
+                "radius": 14,
+                "fill": "rgba(76,195,138,0.18)",
+                "border_width": 1.5,
+                "border": "#4cc38a",
+                "tap": {
+                  "action": "perform-action",
+                  "perform_action": "script.ks_alarm_schlummer_dauer",
+                  "data": {
+                    "clock": "=config.clock",
+                    "aktion": "speichern"
                   }
                 },
                 "child": {
