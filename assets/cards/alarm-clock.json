@@ -57,7 +57,11 @@
                   "gap": 4,
                   "align": "center",
                   "tap": {
-                    "action": "more-info"
+                    "action": "perform-action",
+                    "perform_action": "input_boolean.turn_on",
+                    "data": {
+                      "entity_id": "='input_boolean.ks_wetter_popup' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+                    }
                   },
                   "children": [
                     {
@@ -1532,6 +1536,120 @@
                 }
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "visible": "=state('input_boolean.ks_wetter_popup' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on'",
+      "fill": "#212225",
+      "padding": 8,
+      "tap": {
+        "action": "perform-action",
+        "perform_action": "input_boolean.turn_off",
+        "data": {
+          "entity_id": "='input_boolean.ks_wetter_popup' + (config.clock == 'albert' ? '' : '_' + config.clock)"
+        }
+      },
+      "child": {
+        "type": "column",
+        "fill": true,
+        "gap": 10,
+        "children": [
+          {
+            "type": "row",
+            "align": "center",
+            "children": [
+              {
+                "type": "icon",
+                "icon": "=entity.icon ?? 'mdi:weather-cloudy'",
+                "size": 34,
+                "color": "#9db4cc"
+              },
+              {
+                "type": "text",
+                "text": "=' ' + round(attr('sensor.wecker_wetter', 'temperature')) + '°   ' + round(attr('sensor.wecker_wetter', 'low')) + '° / ' + round(attr('sensor.wecker_wetter', 'high')) + '°'",
+                "size": 30,
+                "weight": "light",
+                "flex": 1
+              },
+              {
+                "type": "box",
+                "width": 40,
+                "height": 40,
+                "radius": 20,
+                "fill": "rgba(255,255,255,0.09)",
+                "align": "center",
+                "child": {
+                  "type": "icon",
+                  "icon": "mdi:close",
+                  "size": 26,
+                  "color": "#f2f2f2"
+                },
+                "border_width": 2,
+                "border": "#9a9a9a"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "gap": 6,
+            "children": [
+              {
+                "type": "repeat",
+                "direction": "row",
+                "items": "=attr('sensor.wecker_wetter', 'day') ?? []",
+                "as": "wc",
+                "gap": 6,
+                "template": {
+                  "type": "box",
+                  "width": 176,
+                  "height": 190,
+                  "radius": 16,
+                  "fill": "rgba(255,255,255,0.06)",
+                  "padding": 6,
+                  "child": {
+                    "type": "column",
+                    "gap": 4,
+                    "align": "center",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "=wc.n",
+                        "size": 17,
+                        "color": "#a9a9a9",
+                        "align": "center"
+                      },
+                      {
+                        "type": "icon",
+                        "icon": "=(wc.c == 'windy' ? 'mdi:weather-windy' : (wc.c == 'sunny' ? 'mdi:weather-sunny' : (wc.c == 'snowy-rainy' ? 'mdi:weather-snowy-rainy' : (wc.c == 'snowy' ? 'mdi:weather-snowy' : (wc.c == 'rainy' ? 'mdi:weather-rainy' : (wc.c == 'pouring' ? 'mdi:weather-pouring' : (wc.c == 'partlycloudy' ? 'mdi:weather-partly-cloudy' : (wc.c == 'lightning-rainy' ? 'mdi:weather-lightning-rainy' : (wc.c == 'lightning' ? 'mdi:weather-lightning' : (wc.c == 'hail' ? 'mdi:weather-hail' : (wc.c == 'fog' ? 'mdi:weather-fog' : (wc.c == 'cloudy' ? 'mdi:weather-cloudy' : (wc.c == 'clear-night' ? 'mdi:weather-night' : 'mdi:weather-cloudy')))))))))))))",
+                        "size": 40,
+                        "color": "#9db4cc"
+                      },
+                      {
+                        "type": "text",
+                        "text": "=wc.lo == wc.hi ? wc.hi + '°' : wc.lo + '° / ' + wc.hi + '°'",
+                        "size": 24,
+                        "weight": "light",
+                        "align": "center"
+                      },
+                      {
+                        "type": "text",
+                        "text": "=wc.p ? 'Regen ' + wc.p + ' %' : ''",
+                        "size": 15,
+                        "color": "#7fb2e5",
+                        "align": "center"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "spacer",
+            "flex": 1
           }
         ]
       }
