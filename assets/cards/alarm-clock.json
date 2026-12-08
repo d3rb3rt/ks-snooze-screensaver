@@ -66,64 +66,57 @@
                   "size": 6
                 },
                 {
-                  "type": "column",
+                  "type": "repeat",
+                  "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
+                  "as": "rw",
                   "gap": 6,
-                  "width": 96,
-                  "children": [
-                    {
-                      "type": "repeat",
-                      "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
-                      "as": "rw",
-                      "gap": 6,
-                      "template": {
-                        "type": "row",
-                        "gap": 6,
-                        "tap": {
-                          "action": "perform-action",
-                          "perform_action": "script.ks_alarm_bearbeiten",
-                          "data": {
-                            "clock": "=config.clock",
-                            "id": "=rw.id",
-                            "menue": true,
-                            "datum": "=rw.d"
-                          }
-                        },
+                  "template": {
+                    "type": "row",
+                    "gap": 6,
+                    "tap": {
+                      "action": "perform-action",
+                      "perform_action": "script.ks_alarm_bearbeiten",
+                      "data": {
+                        "clock": "=config.clock",
+                        "id": "=rw.id",
+                        "menue": true,
+                        "datum": "=rw.d"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "=rw.hdr ? rw.wd : ''",
+                        "size": 13,
+                        "color": "skin.muted",
+                        "width": 22
+                      },
+                      {
+                        "type": "stack",
+                        "width": 62,
+                        "height": 30,
                         "children": [
                           {
                             "type": "text",
-                            "text": "=rw.hdr ? rw.wd : ''",
-                            "size": 13,
-                            "color": "skin.muted",
-                            "width": 22
+                            "text": "=rw.v",
+                            "size": 22,
+                            "color": "=rw.c"
                           },
                           {
-                            "type": "stack",
-                            "width": 62,
-                            "height": 30,
-                            "children": [
-                              {
-                                "type": "text",
-                                "text": "=rw.v",
-                                "size": 22,
-                                "color": "=rw.c"
-                              },
-                              {
-                                "type": "box",
-                                "height": 2,
-                                "fill": "=rw.c",
-                                "visible": "=rw.s",
-                                "position": {
-                                  "left": 0,
-                                  "top": 15
-                                },
-                                "width": 62
-                              }
-                            ]
+                            "type": "box",
+                            "height": 2,
+                            "fill": "=rw.c",
+                            "visible": "=rw.s",
+                            "position": {
+                              "left": 0,
+                              "top": 15
+                            },
+                            "width": 62
                           }
                         ]
                       }
-                    }
-                  ]
+                    ]
+                  }
                 },
                 {
                   "type": "box",
