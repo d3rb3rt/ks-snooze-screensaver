@@ -298,7 +298,6 @@
         "template": {
           "type": "column",
           "fill": true,
-          "justify": "between",
           "children": [
             {
               "type": "column",
@@ -383,6 +382,10 @@
               ]
             },
             {
+              "type": "spacer",
+              "flex": 1
+            },
+            {
               "type": "repeat",
               "items": "=m.buttons",
               "as": "rw",
@@ -390,12 +393,12 @@
               "gap": 14,
               "template": {
                 "type": "box",
-                "flex": "=rw.f",
+                "flex": 1,
                 "height": 84,
                 "radius": 18,
                 "fill": "=rw.k == 'g' ? 'rgba(76,195,138,0.14)' : 'rgba(255,255,255,0.09)'",
-                "border_width": "=rw.k == 'g' ? 2 : 0",
-                "border": "#4cc38a",
+                "border_width": 2,
+                "border": "=rw.k == 'g' ? '#4cc38a' : 'transparent'",
                 "tap": {
                   "action": "perform-action",
                   "perform_action": "script.ks_alarm_menue_aktion",
