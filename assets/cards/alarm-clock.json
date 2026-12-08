@@ -67,13 +67,11 @@
                 },
                 {
                   "type": "column",
-                  "align": "end",
                   "gap": 0,
                   "width": 84,
                   "children": [
                     {
                       "type": "column",
-                      "align": "end",
                       "gap": 0,
                       "visible": "=attr('sensor.wecker_uhr_' + config.clock, 'rows_compact') != true",
                       "children": [
@@ -85,7 +83,6 @@
                           "gap": 0,
                           "template": {
                             "type": "column",
-                            "align": "end",
                             "gap": 0,
                             "tap": {
                               "action": "perform-action",
@@ -99,48 +96,16 @@
                             },
                             "children": [
                               {
-                                "type": "spacer",
-                                "size": 5,
-                                "visible": "=item.sep"
-                              },
-                              {
-                                "type": "box",
-                                "height": 1,
-                                "fill": "rgba(255,255,255,0.18)",
-                                "visible": "=item.sep",
-                                "width": 80
+                                "type": "text",
+                                "text": "=item.hdr ? item.wd : ''",
+                                "size": 15,
+                                "color": "skin.muted"
                               },
                               {
                                 "type": "text",
-                                "text": "=item.wd",
-                                "size": 15,
-                                "weight": "medium",
-                                "color": "skin.muted",
-                                "spacing": 2,
-                                "align": "end",
-                                "visible": "=item.hdr"
-                              },
-                              {
-                                "type": "stack",
-                                "width": 62,
-                                "height": 30,
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "text": "=item.v",
-                                    "size": 22,
-                                    "color": "=item.c",
-                                    "align": "end"
-                                  },
-                                  {
-                                    "type": "box",
-                                    "height": 2,
-                                    "fill": "=item.c",
-                                    "align": "center",
-                                    "width": 56,
-                                    "visible": "=item.s"
-                                  }
-                                ]
+                                "text": "=item.v",
+                                "size": 22,
+                                "color": "=item.c"
                               }
                             ]
                           }
@@ -149,7 +114,6 @@
                     },
                     {
                       "type": "column",
-                      "align": "end",
                       "gap": 0,
                       "visible": "=attr('sensor.wecker_uhr_' + config.clock, 'rows_compact') == true",
                       "children": [
@@ -160,9 +124,8 @@
                           "direction": "column",
                           "gap": 0,
                           "template": {
-                            "type": "column",
-                            "align": "end",
-                            "gap": 0,
+                            "type": "row",
+                            "gap": 6,
                             "tap": {
                               "action": "perform-action",
                               "perform_action": "script.ks_alarm_bearbeiten",
@@ -175,49 +138,16 @@
                             },
                             "children": [
                               {
-                                "type": "box",
-                                "height": 1,
-                                "fill": "rgba(255,255,255,0.18)",
-                                "visible": "=item.sep",
-                                "width": 80
+                                "type": "text",
+                                "text": "=item.wd",
+                                "size": 12,
+                                "color": "skin.muted"
                               },
                               {
-                                "type": "row",
-                                "justify": "end",
-                                "align": "center",
-                                "gap": 6,
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "text": "=item.wd",
-                                    "size": 12,
-                                    "weight": "medium",
-                                    "color": "skin.muted",
-                                    "spacing": 1
-                                  },
-                                  {
-                                    "type": "stack",
-                                    "width": 50,
-                                    "height": 27,
-                                    "children": [
-                                      {
-                                        "type": "text",
-                                        "text": "=item.v",
-                                        "size": 19,
-                                        "color": "=item.c",
-                                        "align": "end"
-                                      },
-                                      {
-                                        "type": "box",
-                                        "height": 2,
-                                        "fill": "=item.c",
-                                        "align": "center",
-                                        "width": 44,
-                                        "visible": "=item.s"
-                                      }
-                                    ]
-                                  }
-                                ]
+                                "type": "text",
+                                "text": "=item.v",
+                                "size": 19,
+                                "color": "=item.c"
                               }
                             ]
                           }
