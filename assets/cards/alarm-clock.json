@@ -22,8 +22,25 @@
                   "size": 8
                 },
                 {
-                  "type": "spacer",
-                  "size": 84
+                  "type": "row",
+                  "width": 84,
+                  "gap": 4,
+                  "align": "center",
+                  "visible": "=state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_alarm_snoozed_until') != 'unknown' && state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_alarm_snoozed_until') != 'unavailable'",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:alarm-snooze",
+                      "size": 22,
+                      "color": "#f2a93b"
+                    },
+                    {
+                      "type": "text",
+                      "size": 20,
+                      "color": "#f2a93b",
+                      "text": "=time(state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_alarm_snoozed_until'))"
+                    }
+                  ]
                 },
                 {
                   "type": "text",
@@ -39,6 +56,9 @@
                   "justify": "end",
                   "gap": 4,
                   "align": "center",
+                  "tap": {
+                    "action": "more-info"
+                  },
                   "children": [
                     {
                       "type": "icon",
@@ -335,9 +355,11 @@
                       "child": {
                         "type": "icon",
                         "icon": "mdi:close",
-                        "size": 24,
-                        "color": "#aaaaaa"
-                      }
+                        "size": 26,
+                        "color": "#f2f2f2"
+                      },
+                      "border_width": 2,
+                      "border": "#9a9a9a"
                     }
                   ]
                 },
@@ -399,7 +421,7 @@
               "gap": 14,
               "template": {
                 "type": "box",
-                "flex": 1,
+                "width": "=len(m.buttons) > 2 ? 150 : 228",
                 "height": 84,
                 "radius": 18,
                 "fill": "=rw.k == 'g' ? 'rgba(76,195,138,0.14)' : 'rgba(255,255,255,0.09)'",
@@ -477,9 +499,11 @@
                 "child": {
                   "type": "icon",
                   "icon": "mdi:close",
-                  "size": 24,
-                  "color": "#aaaaaa"
-                }
+                  "size": 26,
+                  "color": "#f2f2f2"
+                },
+                "border_width": 2,
+                "border": "#9a9a9a"
               }
             ]
           },
@@ -1071,9 +1095,11 @@
                 "child": {
                   "type": "icon",
                   "icon": "mdi:close",
-                  "size": 24,
-                  "color": "#aaaaaa"
-                }
+                  "size": 26,
+                  "color": "#f2f2f2"
+                },
+                "border_width": 2,
+                "border": "#9a9a9a"
               }
             ]
           },
@@ -1285,9 +1311,11 @@
                 "child": {
                   "type": "icon",
                   "icon": "mdi:close",
-                  "size": 24,
-                  "color": "#aaaaaa"
-                }
+                  "size": 26,
+                  "color": "#f2f2f2"
+                },
+                "border_width": 2,
+                "border": "#9a9a9a"
               }
             ]
           },
