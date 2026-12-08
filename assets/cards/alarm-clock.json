@@ -356,9 +356,12 @@
                           "type": "box",
                           "height": 4,
                           "fill": "=m.farbe",
-                          "align": "center",
                           "visible": "=m.skip",
-                          "width": 190
+                          "width": 190,
+                          "position": {
+                            "left": 0,
+                            "top": 52
+                          }
                         }
                       ]
                     },
