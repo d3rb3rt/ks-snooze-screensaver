@@ -1604,8 +1604,8 @@
                 "gap": 4,
                 "template": {
                   "type": "box",
-                  "width": 168,
-                  "height": 170,
+                  "width": 118,
+                  "height": 150,
                   "radius": 16,
                   "fill": "rgba(255,255,255,0.06)",
                   "padding": 6,
