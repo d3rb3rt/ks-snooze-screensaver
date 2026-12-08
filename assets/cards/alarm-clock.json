@@ -188,13 +188,17 @@
                   "template": {
                     "type": "stack",
                     "width": 150,
-                    "height": 76,
+                    "height": 86,
                     "children": [
                       {
                         "type": "box",
                         "width": 150,
                         "height": 76,
                         "radius": 46,
+                        "position": {
+                          "left": 0,
+                          "top": 10
+                        },
                         "border_width": "=al.on ? 1.5 : 0",
                         "border": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : 'transparent'",
                         "fill": "=al.on ? alpha(len(al.days) > 0 ? '#4cc38a' : '#5aa9e6', 0.15) : '#2c2c2c'",
@@ -268,30 +272,46 @@
                         "visible": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].ring != ''",
                         "position": {
                           "left": 0,
-                          "top": 0
+                          "top": 10
                         }
                       },
                       {
-                        "type": "icon",
-                        "icon": "mdi:close-thick",
-                        "size": 18,
-                        "color": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].ring",
+                        "type": "box",
+                        "width": 22,
+                        "height": 22,
+                        "radius": 11,
+                        "fill": "#212225",
+                        "align": "center",
                         "visible": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].skip && attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].n < 2",
                         "position": {
-                          "top": -9,
-                          "left": 66
+                          "top": 0,
+                          "left": 64
+                        },
+                        "child": {
+                          "type": "icon",
+                          "icon": "mdi:close-thick",
+                          "size": 18,
+                          "color": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].ring"
                         }
                       },
                       {
-                        "type": "text",
-                        "text": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].n + '×'",
-                        "size": 15,
-                        "weight": "bold",
-                        "color": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].ring",
+                        "type": "box",
+                        "width": 26,
+                        "height": 22,
+                        "radius": 11,
+                        "fill": "#212225",
+                        "align": "center",
                         "visible": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].skip && attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].n >= 2",
                         "position": {
-                          "top": -10,
+                          "top": 0,
                           "left": 62
+                        },
+                        "child": {
+                          "type": "text",
+                          "text": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].n + '×'",
+                          "size": 15,
+                          "weight": "bold",
+                          "color": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].ring"
                         }
                       }
                     ]
