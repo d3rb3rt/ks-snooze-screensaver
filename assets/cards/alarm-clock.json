@@ -73,7 +73,7 @@
                     {
                       "type": "repeat",
                       "items": "=(attr('sensor.wecker_uhr_' + config.clock, 'rows') ?? [])",
-                      "as": "item",
+                      "as": "rw",
                       "direction": "column",
                       "gap": 0,
                       "template": {
@@ -84,23 +84,23 @@
                           "perform_action": "script.ks_alarm_bearbeiten",
                           "data": {
                             "clock": "=config.clock",
-                            "id": "=item.id",
+                            "id": "=rw.id",
                             "menue": true,
-                            "datum": "=item.date"
+                            "datum": "=rw.date"
                           }
                         },
                         "children": [
                           {
                             "type": "text",
-                            "text": "=item.hdr ? item.wd : ''",
+                            "text": "=rw.hdr ? rw.wd : ''",
                             "size": 15,
                             "color": "skin.muted"
                           },
                           {
                             "type": "text",
-                            "text": "=item.v",
+                            "text": "=rw.v",
                             "size": 22,
-                            "color": "=item.c"
+                            "color": "=rw.c"
                           }
                         ]
                       }
@@ -371,23 +371,23 @@
             {
               "type": "repeat",
               "items": "=m.buttons",
-              "as": "item",
+              "as": "rw",
               "direction": "row",
               "gap": 14,
               "template": {
                 "type": "box",
-                "flex": "=item.f",
+                "flex": "=rw.f",
                 "height": 84,
                 "radius": 18,
-                "fill": "=item.k == 'g' ? 'rgba(76,195,138,0.14)' : 'rgba(255,255,255,0.09)'",
-                "border_width": "=item.k == 'g' ? 2 : 0",
+                "fill": "=rw.k == 'g' ? 'rgba(76,195,138,0.14)' : 'rgba(255,255,255,0.09)'",
+                "border_width": "=rw.k == 'g' ? 2 : 0",
                 "border": "#4cc38a",
                 "tap": {
                   "action": "perform-action",
                   "perform_action": "script.ks_alarm_menue_aktion",
                   "data": {
                     "clock": "=config.clock",
-                    "aktion": "=item.a"
+                    "aktion": "=rw.a"
                   }
                 },
                 "child": {
@@ -398,15 +398,15 @@
                   "children": [
                     {
                       "type": "icon",
-                      "icon": "=item.i",
+                      "icon": "=rw.i",
                       "size": 24,
-                      "color": "=item.k == 'g' ? '#4cc38a' : (item.k == 'r' ? '#ee7770' : '#f2f2f2')"
+                      "color": "=rw.k == 'g' ? '#4cc38a' : (rw.k == 'r' ? '#ee7770' : '#f2f2f2')"
                     },
                     {
                       "type": "text",
-                      "text": "=item.t",
+                      "text": "=rw.t",
                       "size": 20,
-                      "color": "=item.k == 'g' ? '#4cc38a' : (item.k == 'r' ? '#ee7770' : '#f2f2f2')"
+                      "color": "=rw.k == 'g' ? '#4cc38a' : (rw.k == 'r' ? '#ee7770' : '#f2f2f2')"
                     }
                   ]
                 }
