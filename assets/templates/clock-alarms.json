@@ -10,7 +10,6 @@
       "title": "Wecker-Uhr",
       "icon": "mdi:alarm",
       "max_columns": 1,
-      "margin": 0,
       "sections": [
         {
           "cards": [
@@ -25,7 +24,17 @@
             }
           ]
         }
-      ]
+      ],
+      "margins": {
+        "top": 6,
+        "left": 16,
+        "bottom": 0,
+        "right": 16
+      },
+      "margin_top": 6,
+      "margin_left": 16,
+      "margin_bottom": 0,
+      "margin_right": 16
     }
   ],
   "slots": {
