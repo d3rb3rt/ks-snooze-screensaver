@@ -107,7 +107,8 @@
               "perform_action": "script.ks_alarm_umschalten",
               "data": {
                 "clock": "=config.clock",
-                "id": "=al.id"
+                "id": "=al.id",
+                "on": "=al.on ? false : true"
               }
             },
             "child": {
