@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "snooze-screensaver",
   "name": "Snooze Screensaver",
-  "version": "4.9.9",
+  "version": "4.10.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
@@ -222,7 +222,7 @@
       {
         "key": "alarm-clock",
         "name": "Wecker-Uhr",
-        "description": "Uhrzeit, Datum, Wetter und die Wecker als Pillen (liest sensor.wecker_uhr_<Uhr>).",
+        "description": "Uhrzeit, Datum, Wetter und die Wecker als Pillen (liest den gewählten Wecker-Sensor der Uhr).",
         "icon": "mdi:alarm",
         "group": "information",
         "template": "cards/alarm-clock.json",
@@ -240,10 +240,12 @@
             ]
           },
           {
-            "key": "clock",
-            "type": "text",
-            "name": "Uhr (albert oder natascha)",
-            "default": "albert"
+            "key": "alarm",
+            "type": "entity",
+            "name": "Wecker-Sensor der Uhr (sensor.wecker_uhr_…)",
+            "domains": [
+              "sensor"
+            ]
           }
         ]
       }
