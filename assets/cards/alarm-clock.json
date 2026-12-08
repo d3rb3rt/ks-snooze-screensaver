@@ -73,7 +73,7 @@
                     {
                       "type": "column",
                       "gap": 0,
-                      "visible": "=attr('sensor.wecker_uhr_' + config.clock, 'rows_compact') != true",
+                      "visible": "=!attr('sensor.wecker_uhr_' + config.clock, 'rows_compact')",
                       "children": [
                         {
                           "type": "repeat",
@@ -138,7 +138,7 @@
                     {
                       "type": "column",
                       "gap": 0,
-                      "visible": "=attr('sensor.wecker_uhr_' + config.clock, 'rows_compact') == true",
+                      "visible": "=!!attr('sensor.wecker_uhr_' + config.clock, 'rows_compact')",
                       "children": [
                         {
                           "type": "repeat",
