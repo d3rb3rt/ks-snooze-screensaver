@@ -229,8 +229,8 @@
                               "children": [
                                 {
                                   "type": "icon",
-                                  "icon": "mdi:arrow-up-bold",
-                                  "size": 18,
+                                  "icon": "mdi:repeat",
+                                  "size": 20,
                                   "color": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : skin.muted",
                                   "visible": "=len(al.days) > 0"
                                 },
@@ -240,13 +240,6 @@
                                   "size": 28,
                                   "color": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : skin.muted",
                                   "align": "center"
-                                },
-                                {
-                                  "type": "icon",
-                                  "icon": "mdi:arrow-down-bold",
-                                  "size": 18,
-                                  "color": "=al.on ? (attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].ring != '' ? attr('sensor.wecker_uhr_' + config.clock, 'marks')[al.id].ring : (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6')) : skin.muted",
-                                  "visible": "=len(al.days) > 0"
                                 }
                               ]
                             },
