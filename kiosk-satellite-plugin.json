@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "snooze-screensaver",
   "name": "Snooze Screensaver",
-  "version": "4.10.0",
+  "version": "4.10.1",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
@@ -242,7 +242,7 @@
           {
             "key": "alarm",
             "type": "entity",
-            "name": "Wecker-Sensor der Uhr (sensor.wecker_uhr_…)",
+            "name": "Wecker-Sensor",
             "domains": [
               "sensor"
             ]
