@@ -439,11 +439,11 @@
     {
       "type": "box",
       "visible": "=state('input_boolean.ks_alarm_editor' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on'",
-      "padding": 12,
+      "padding": 8,
       "child": {
         "type": "column",
         "fill": true,
-        "gap": 6,
+        "gap": 4,
         "children": [
           {
             "type": "row",
@@ -453,15 +453,15 @@
               {
                 "type": "text",
                 "text": "=state('input_text.ks_wecker_name' + (config.clock == 'albert' ? '' : '_' + config.clock))",
-                "size": 24,
+                "size": 22,
                 "color": "#d6d6d6",
                 "flex": 1
               },
               {
                 "type": "box",
-                "width": 44,
-                "height": 44,
-                "radius": 22,
+                "width": 40,
+                "height": 40,
+                "radius": 20,
                 "fill": "rgba(255,255,255,0.09)",
                 "align": "center",
                 "tap": {
@@ -488,9 +488,9 @@
             "children": [
               {
                 "type": "box",
-                "width": 54,
-                "height": 54,
-                "radius": 27,
+                "width": 46,
+                "height": 46,
+                "radius": 23,
                 "fill": "rgba(255,255,255,0.09)",
                 "align": "center",
                 "tap": {
@@ -512,16 +512,16 @@
               {
                 "type": "text",
                 "text": "=state('input_select.ks_alarm_stunde' + (config.clock == 'albert' ? '' : '_' + config.clock))",
-                "size": 78,
+                "size": 62,
                 "weight": "light",
                 "color": "#f2f2f2",
                 "align": "center"
               },
               {
                 "type": "box",
-                "width": 54,
-                "height": 54,
-                "radius": 27,
+                "width": 46,
+                "height": 46,
+                "radius": 23,
                 "fill": "rgba(255,255,255,0.09)",
                 "align": "center",
                 "tap": {
@@ -546,9 +546,9 @@
               },
               {
                 "type": "box",
-                "width": 54,
-                "height": 54,
-                "radius": 27,
+                "width": 46,
+                "height": 46,
+                "radius": 23,
                 "fill": "rgba(255,255,255,0.09)",
                 "align": "center",
                 "tap": {
@@ -570,16 +570,16 @@
               {
                 "type": "text",
                 "text": "=state('input_select.ks_alarm_minute' + (config.clock == 'albert' ? '' : '_' + config.clock))",
-                "size": 78,
+                "size": 62,
                 "weight": "light",
                 "color": "#f2f2f2",
                 "align": "center"
               },
               {
                 "type": "box",
-                "width": 54,
-                "height": 54,
-                "radius": 27,
+                "width": 46,
+                "height": 46,
+                "radius": 23,
                 "fill": "rgba(255,255,255,0.09)",
                 "align": "center",
                 "tap": {
@@ -608,8 +608,8 @@
               {
                 "type": "box",
                 "width": 62,
-                "height": 42,
-                "radius": 14,
+                "height": 36,
+                "radius": 12,
                 "align": "center",
                 "fill": "=state('input_boolean.ks_alarm_tag_1' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
                 "border_width": 1.5,
@@ -632,8 +632,8 @@
               {
                 "type": "box",
                 "width": 62,
-                "height": 42,
-                "radius": 14,
+                "height": 36,
+                "radius": 12,
                 "align": "center",
                 "fill": "=state('input_boolean.ks_alarm_tag_2' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
                 "border_width": 1.5,
@@ -656,8 +656,8 @@
               {
                 "type": "box",
                 "width": 62,
-                "height": 42,
-                "radius": 14,
+                "height": 36,
+                "radius": 12,
                 "align": "center",
                 "fill": "=state('input_boolean.ks_alarm_tag_3' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
                 "border_width": 1.5,
@@ -680,8 +680,8 @@
               {
                 "type": "box",
                 "width": 62,
-                "height": 42,
-                "radius": 14,
+                "height": 36,
+                "radius": 12,
                 "align": "center",
                 "fill": "=state('input_boolean.ks_alarm_tag_4' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
                 "border_width": 1.5,
@@ -704,8 +704,8 @@
               {
                 "type": "box",
                 "width": 62,
-                "height": 42,
-                "radius": 14,
+                "height": 36,
+                "radius": 12,
                 "align": "center",
                 "fill": "=state('input_boolean.ks_alarm_tag_5' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
                 "border_width": 1.5,
@@ -728,8 +728,8 @@
               {
                 "type": "box",
                 "width": 62,
-                "height": 42,
-                "radius": 14,
+                "height": 36,
+                "radius": 12,
                 "align": "center",
                 "fill": "=state('input_boolean.ks_alarm_tag_6' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
                 "border_width": 1.5,
@@ -752,8 +752,8 @@
               {
                 "type": "box",
                 "width": 62,
-                "height": 42,
-                "radius": 14,
+                "height": 36,
+                "radius": 12,
                 "align": "center",
                 "fill": "=state('input_boolean.ks_alarm_tag_0' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.22)' : 'rgba(255,255,255,0.09)'",
                 "border_width": 1.5,
@@ -783,8 +783,8 @@
               {
                 "type": "box",
                 "width": 200,
-                "height": 52,
-                "radius": 16,
+                "height": 44,
+                "radius": 14,
                 "fill": "=state('input_boolean.ks_alarm_feiertag' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.18)' : 'rgba(255,255,255,0.09)'",
                 "border_width": 1.5,
                 "border": "=state('input_boolean.ks_alarm_feiertag' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? '#4cc38a' : 'transparent'",
@@ -820,8 +820,8 @@
               {
                 "type": "box",
                 "width": 170,
-                "height": 52,
-                "radius": 16,
+                "height": 44,
+                "radius": 14,
                 "fill": "rgba(255,255,255,0.09)",
                 "border_width": 1.5,
                 "border": "transparent",
@@ -868,8 +868,8 @@
               {
                 "type": "box",
                 "width": 130,
-                "height": 52,
-                "radius": 16,
+                "height": 44,
+                "radius": 14,
                 "fill": "rgba(255,255,255,0.09)",
                 "border_width": 1.5,
                 "border": "transparent",
@@ -905,8 +905,8 @@
               {
                 "type": "box",
                 "width": 170,
-                "height": 52,
-                "radius": 16,
+                "height": 44,
+                "radius": 14,
                 "fill": "rgba(255,255,255,0.09)",
                 "border_width": 1.5,
                 "border": "transparent",
@@ -943,8 +943,8 @@
               {
                 "type": "box",
                 "width": 170,
-                "height": 52,
-                "radius": 16,
+                "height": 44,
+                "radius": 14,
                 "fill": "rgba(76,195,138,0.18)",
                 "border_width": 1.5,
                 "border": "#4cc38a",
@@ -1007,8 +1007,8 @@
               {
                 "type": "box",
                 "width": 150,
-                "height": 52,
-                "radius": 16,
+                "height": 44,
+                "radius": 14,
                 "fill": "rgba(255,255,255,0.09)",
                 "border_width": 1.5,
                 "border": "transparent",
@@ -1043,8 +1043,8 @@
               {
                 "type": "box",
                 "width": 190,
-                "height": 52,
-                "radius": 16,
+                "height": 44,
+                "radius": 14,
                 "fill": "rgba(229,83,75,0.2)",
                 "border_width": 1.5,
                 "border": "#e5534b",
