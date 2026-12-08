@@ -8,6 +8,10 @@
       "align": "start",
       "children": [
         {
+          "type": "spacer",
+          "size": 8
+        },
+        {
           "type": "column",
           "width": 90,
           "align": "start",
@@ -61,6 +65,10 @@
               "text": "=entity.attributes.temperature != null ? round(entity.attributes.temperature) + '°' : ''"
             }
           ]
+        },
+        {
+          "type": "spacer",
+          "size": 8
         }
       ]
     },
@@ -89,7 +97,7 @@
           "template": {
             "type": "box",
             "width": 150,
-            "height": 80,
+            "height": 76,
             "radius": 46,
             "border_width": "=al.on ? 1.5 : 0",
             "border": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : 'transparent'",
@@ -150,6 +158,10 @@
           }
         }
       ]
+    },
+    {
+      "type": "spacer",
+      "size": 10
     }
   ]
 }
