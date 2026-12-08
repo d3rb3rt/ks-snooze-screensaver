@@ -15,7 +15,7 @@
           "children": [
             {
               "type": "text",
-              "text": "=upper(date(state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm'), 'EEE'))",
+              "text": "=upper(date(state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm'), 'EEEEEE'))",
               "size": 17,
               "weight": "semibold",
               "color": "skin.muted",
@@ -70,7 +70,7 @@
       "align": "center",
       "child": {
         "type": "text",
-        "size": 130,
+        "size": 108,
         "weight": "medium",
         "align": "center",
         "text": "=pad(now.hour, 2) + ':' + pad(now.minute, 2)"
@@ -85,7 +85,7 @@
       "template": {
         "type": "box",
         "width": 150,
-        "height": 92,
+        "height": 88,
         "radius": 46,
         "border_width": "=al.on ? 1.5 : 0",
         "border": "=al.on ? (len(al.days) > 0 ? '#4cc38a' : '#5aa9e6') : 'transparent'",
