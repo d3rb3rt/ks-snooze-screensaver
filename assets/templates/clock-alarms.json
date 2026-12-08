@@ -1,9 +1,9 @@
 {
   "icon": "mdi:alarm",
-  "screen": [533, 320],
-  "slots": {
-    "alarms": {"domain": "sensor", "match": ["wecker_uhr"]}
-  },
+  "screen": [
+    533,
+    320
+  ],
   "views": [
     {
       "path": "alarms",
@@ -15,9 +15,11 @@
           "cards": [
             {
               "type": "plugin:snooze-screensaver/alarm-list",
-              "entity": "@alarms.0",
               "clock": "albert",
-              "grid_options": {"columns": 12, "rows": 6}
+              "grid_options": {
+                "columns": 12,
+                "rows": 6
+              }
             }
           ]
         }

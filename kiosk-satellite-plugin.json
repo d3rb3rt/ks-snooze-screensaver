@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "snooze-screensaver",
   "name": "Snooze Screensaver",
-  "version": "4.4.0",
+  "version": "4.4.1",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
@@ -202,7 +202,7 @@
       {
         "key": "alarm-list",
         "name": "Wecker-Liste",
-        "description": "Alarme der Uhr mit Schalter (aus sensor.wecker_uhr_*).",
+        "description": "Alarme der Uhr mit Schalter (liest sensor.wecker_uhr_<Uhr>).",
         "icon": "mdi:alarm",
         "group": "information",
         "template": "cards/alarm-list.json",
@@ -211,14 +211,6 @@
           "rows": 6
         },
         "settings": [
-          {
-            "key": "entity",
-            "type": "entity",
-            "name": "Wecker-Sensor",
-            "domains": [
-              "sensor"
-            ]
-          },
           {
             "key": "clock",
             "type": "text",

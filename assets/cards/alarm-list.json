@@ -8,20 +8,32 @@
       "gap": 8,
       "align": "center",
       "children": [
-        {"type": "icon", "icon": "mdi:alarm", "size": 22, "color": "skin.primary"},
-        {"type": "text", "text": "Wecker", "size": 20, "weight": "semibold"},
-        {"type": "spacer"},
+        {
+          "type": "icon",
+          "icon": "mdi:alarm",
+          "size": 22,
+          "color": "skin.primary"
+        },
         {
           "type": "text",
+          "text": "Wecker",
+          "size": 20,
+          "weight": "semibold"
+        },
+        {
+          "type": "text",
+          "flex": 1,
+          "align": "end",
           "size": 14,
           "color": "skin.muted",
-          "text": "=state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm') != 'unknown' && state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm') != 'unavailable' ? 'Nächster: ' + date(state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm'), 'EEE HH:mm') : 'Kein Wecker aktiv'"
+          "max_lines": 1,
+          "text": "=contains(str(state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm')), 'T') ? 'Nächster: ' + date(state('sensor.schlafzimmer_alarm_clock_' + config.clock + '_next_alarm'), 'EEE HH:mm') : 'Kein Wecker aktiv'"
         }
       ]
     },
     {
       "type": "repeat",
-      "items": "=entity.attributes.alarms",
+      "items": "=attr('sensor.wecker_uhr_' + config.clock, 'alarms') ?? []",
       "as": "al",
       "direction": "column",
       "gap": 6,
@@ -31,13 +43,24 @@
         "align": "center",
         "opacity": "=al.on ? 1 : 0.5",
         "children": [
-          {"type": "text", "text": "=al.time", "size": 30, "weight": "bold"},
+          {
+            "type": "text",
+            "text": "=al.time",
+            "size": 30,
+            "weight": "bold"
+          },
           {
             "type": "column",
             "flex": 1,
             "align": "start",
             "children": [
-              {"type": "text", "text": "=al.label ?? ''", "size": 16, "weight": "medium", "max_lines": 1},
+              {
+                "type": "text",
+                "text": "=al.label ?? ''",
+                "size": 16,
+                "weight": "medium",
+                "max_lines": 1
+              },
               {
                 "type": "text",
                 "size": 13,
@@ -52,7 +75,10 @@
             "on_change": {
               "action": "perform-action",
               "perform_action": "script.ks_alarm_umschalten",
-              "data": {"clock": "=config.clock", "id": "=al.id"}
+              "data": {
+                "clock": "=config.clock",
+                "id": "=al.id"
+              }
             }
           }
         ]
