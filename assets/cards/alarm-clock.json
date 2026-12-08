@@ -782,7 +782,7 @@
             "children": [
               {
                 "type": "box",
-                "width": 200,
+                "width": 190,
                 "height": 44,
                 "radius": 14,
                 "fill": "=state('input_boolean.ks_alarm_feiertag' + (config.clock == 'albert' ? '' : '_' + config.clock)) == 'on' ? 'rgba(76,195,138,0.18)' : 'rgba(255,255,255,0.09)'",
@@ -819,7 +819,7 @@
               },
               {
                 "type": "box",
-                "width": 170,
+                "width": 120,
                 "height": 44,
                 "radius": 14,
                 "fill": "rgba(255,255,255,0.09)",
@@ -846,23 +846,17 @@
                     },
                     {
                       "type": "text",
-                      "text": "Einmal ändern",
+                      "text": "Einmal",
                       "size": 17,
                       "color": "#f2f2f2"
                     }
                   ]
                 },
                 "visible": "=attr('sensor.wecker_uhr_' + config.clock, 'marks')[state('input_select.ks_alarm_id' + (config.clock == 'albert' ? '' : '_' + config.clock))].repeat"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "justify": "center",
-            "children": [
+              },
               {
                 "type": "box",
-                "width": 240,
+                "width": 130,
                 "height": 44,
                 "radius": 14,
                 "fill": "rgba(255,255,255,0.09)",
@@ -890,7 +884,7 @@
                     },
                     {
                       "type": "text",
-                      "text": "='Schlummern: ' + (attr('sensor.wecker_uhr_' + config.clock, 'snooze_minutes') ?? '–') + ' min'",
+                      "text": "='' + (attr('sensor.wecker_uhr_' + config.clock, 'snooze_minutes') ?? '–') + ' min'",
                       "size": 17,
                       "color": "#f2f2f2"
                     }
