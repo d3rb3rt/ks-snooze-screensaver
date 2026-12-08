@@ -10,6 +10,7 @@
       "title": "Wecker-Uhr",
       "icon": "mdi:alarm",
       "max_columns": 1,
+      "margin": 0,
       "sections": [
         {
           "cards": [
@@ -19,7 +20,7 @@
               "clock": "albert",
               "grid_options": {
                 "columns": 12,
-                "rows": 5
+                "rows": 6
               }
             }
           ]
