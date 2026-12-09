@@ -713,6 +713,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         date.setGravity(Gravity.CENTER);
         theme.styleText(date, Math.round(40 * scale), 400, "onSurface");
         date.setTextColor(0xB3FFFFFF);
+        date.setMaxLines(1);
         column.addView(date);
         TextClock time = new TextClock(context);
         time.setFormat24Hour("HH:mm");
@@ -724,6 +725,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         theme.styleText(time, Math.round((controls ? 150 : 190) * scale), 300, "onSurface");
         time.setTextColor(0xE6FFFFFF);
         time.setIncludeFontPadding(false);
+        time.setMaxLines(1);
         column.addView(time);
         if (music) {
             String title = mediaTitle.isEmpty() ? "" : mediaArtist.isEmpty() ? mediaTitle : mediaArtist + " – " + mediaTitle;
@@ -766,8 +768,9 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
             rowParams.topMargin = theme.px(Math.round(14 * scale));
             column.addView(row, rowParams);
         }
+        // Full width, so date and time never wrap to the width of the buttons below them.
         root.addView(column, new FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
         // A single tap beside the buttons closes the screensaver, as on KS's own screensavers.
         root.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View view) { command("stopScreensaver", Collections.<String, Object>emptyMap()); }
