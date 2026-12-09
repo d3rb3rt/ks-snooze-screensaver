@@ -581,14 +581,14 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         date.setFormat24Hour("EEEE, d. MMMM");
         date.setFormat12Hour("EEEE, d. MMMM");
         date.setGravity(Gravity.CENTER);
-        theme.styleText(date, Math.round(30 * scale), 400, "onSurface");
+        theme.styleText(date, Math.round(40 * scale), 400, "onSurface");
         date.setTextColor(0xB3FFFFFF);
         column.addView(date);
         TextClock time = new TextClock(context);
         time.setFormat24Hour("HH:mm");
         time.setFormat12Hour("HH:mm");
         time.setGravity(Gravity.CENTER);
-        theme.styleText(time, Math.round(110 * scale), 300, "onSurface");
+        theme.styleText(time, Math.round(190 * scale), 300, "onSurface");
         time.setTextColor(0xE6FFFFFF);
         time.setIncludeFontPadding(false);
         column.addView(time);
