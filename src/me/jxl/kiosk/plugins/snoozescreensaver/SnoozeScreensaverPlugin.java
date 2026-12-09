@@ -768,6 +768,10 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         }
         root.addView(column, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        // A single tap beside the buttons closes the screensaver, as on KS's own screensavers.
+        root.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) { command("stopScreensaver", Collections.<String, Object>emptyMap()); }
+        });
         return root;
     }
 
