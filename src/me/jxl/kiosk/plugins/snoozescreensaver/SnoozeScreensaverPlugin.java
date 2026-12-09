@@ -15,6 +15,8 @@ import android.widget.TextClock;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.LinkedHashSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
@@ -92,6 +94,15 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
     private final List<FrameLayout> bedsideViews = new ArrayList<FrameLayout>();
     /** The ring is drawn on the Bedside screensaver, not in an overlay. */
     private volatile boolean ringOnBedside;
+    // Bedside controls: a music player and some lights, followed through KS's Home Assistant connection.
+    private volatile String playerEntity = "";
+    private volatile Set<String> lightEntities = new LinkedHashSet<String>();
+    /** Entities watched with host.subscribe, so changed settings can drop the old ones. Settings thread only. */
+    private final Set<String> watched = new HashSet<String>();
+    private final Map<String, String> haStates = new ConcurrentHashMap<String, String>();
+    private volatile String mediaTitle = "";
+    private volatile String mediaArtist = "";
+    static final int MAX_WATCHED = 15;
     static final String BEDSIDE_MODE = "plugin:snooze-screensaver:bedside";
     /** Inputs before this time (ms) are ignored: the pause right after a snooze. */
     private volatile long quietUntil;
@@ -147,6 +158,14 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         String nextHint = pick(text(settings.get("hint")), "hint");
         String nextLabel = pick(text(settings.get("snoozeLabel")), "label");
         if (nextLabel.isEmpty()) nextLabel = builtin("label", language);
+        playerEntity = entityId(text(settings.get("playerEntity")));
+        Set<String> nextLights = new LinkedHashSet<String>();
+        for (String part : text(settings.get("lights")).split("[,;\\s]+")) {
+            String id = entityId(part);
+            if (!id.isEmpty() && nextLights.size() < MAX_WATCHED - 1) nextLights.add(id);
+        }
+        lightEntities = nextLights;
+        syncWatches();
         boolean nextTake = !Boolean.FALSE.equals(settings.get("takeOver"));
         boolean takeChanged = nextTake != takeOver;
         takeOver = nextTake;
@@ -175,6 +194,37 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         if ((textChanged || maxChanged) && showing) refresh();
         // Shown in red on purpose: the plugin cannot read whether the screensaver takes over alarms.
         host.status(REQUIREMENT, true);
+    }
+
+    /** A valid entity ID in lower case, or empty. */
+    static String entityId(String value) {
+        String id = value.trim().toLowerCase(Locale.ROOT);
+        return id.matches("[a-z_]+\\.[a-z0-9_]+") ? id : "";
+    }
+
+    /** Follows exactly the player and the lights chosen in the settings. */
+    private void syncWatches() {
+        PluginHost current = host;
+        if (current == null) return;
+        Set<String> wanted = new LinkedHashSet<String>();
+        if (!playerEntity.isEmpty()) wanted.add(playerEntity);
+        wanted.addAll(lightEntities);
+        for (String id : new ArrayList<String>(watched)) {
+            if (wanted.contains(id)) continue;
+            try { current.unsubscribe("ha.entity." + id); } catch (RuntimeException ignored) { }
+            watched.remove(id);
+            haStates.remove(id);
+        }
+        for (String id : wanted) {
+            if (watched.contains(id)) continue;
+            try {
+                current.subscribe("ha.entity." + id);
+                watched.add(id);
+            } catch (RuntimeException failure) {
+                current.log("snooze-screensaver: cannot follow " + id + ": " + failure);
+            }
+        }
+        renderBedsides();
     }
 
     private static int percent(Object value, int fallback) {
@@ -210,6 +260,11 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
             case "tap": return de ? "Schlummer {n}, {total} Minuten" : "Snooze {n}, {total} minutes";
             case "last": return de ? "Letzter Schlummer, {total} Minuten" : "Last snooze, {total} minutes";
             case "stop": return de ? "Wecker beendet" : "Alarm stopped";
+            case "quieter": return de ? "Leiser" : "Quieter";
+            case "louder": return de ? "Lauter" : "Louder";
+            case "pause": return de ? "Pause" : "Pause";
+            case "play": return de ? "Weiter" : "Play";
+            case "lights-off": return de ? "Licht aus" : "Lights off";
             default: return "";
         }
     }
@@ -280,6 +335,8 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
             setMaxFromHomeAssistant(payload.get("value"));
         } else if (event.equals("ks.alarm.state") || event.equals("alarm.state")) {
             onAlarmState(payload, true);
+        } else if (event.startsWith("ks.ha.entity.")) {
+            onHaEntity(event.substring("ks.ha.entity.".length()), payload);
         } else if (event.equals("ks.device.key")) {
             onKey(payload);
         }
@@ -547,6 +604,68 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         }
     }
 
+    /** A followed Home Assistant entity changed: the player or one of the lights. */
+    private void onHaEntity(String id, Map<String, Object> payload) {
+        if (!watched.contains(id)) return;
+        String state = "available".equals(payload.get("status")) && payload.get("state") instanceof String
+            ? (String) payload.get("state") : "";
+        haStates.put(id, state);
+        if (id.equals(playerEntity)) {
+            Object attributes = payload.get("attributes");
+            Map<String, Object> map = attributes instanceof Map ? asMap(attributes) : Collections.<String, Object>emptyMap();
+            mediaTitle = text(map.get("media_title"));
+            mediaArtist = text(map.get("media_artist"));
+        }
+        renderBedsides();
+    }
+
+    private boolean musicActive() {
+        String state = playerEntity.isEmpty() ? "" : haStates.get(playerEntity);
+        return "playing".equals(state) || "paused".equals(state);
+    }
+
+    /** The followed lights that are on now. */
+    private List<String> lightsOn() {
+        List<String> on = new ArrayList<String>();
+        for (String id : lightEntities) if ("on".equals(haStates.get(id))) on.add(id);
+        return on;
+    }
+
+    private void callHa(String domain, String service, List<String> entities) {
+        final PluginHost current = host;
+        if (current == null || entities.isEmpty()) return;
+        Map<String, Object> message = new HashMap<String, Object>();
+        message.put("type", "call_service");
+        message.put("domain", domain);
+        message.put("service", service);
+        message.put("target", Collections.<String, Object>singletonMap("entity_id", new ArrayList<String>(entities)));
+        try {
+            current.haCall(message, new PluginHost.CommandCallback() {
+                @Override public void onResult(boolean ok, Object data, String error) {
+                    if (!ok) current.log("snooze-screensaver: " + error);
+                }
+            });
+        } catch (RuntimeException failure) {
+            current.log("snooze-screensaver: Home Assistant call failed: " + failure);
+        }
+    }
+
+    /** A pill button of the Bedside screensaver. */
+    private TextView controlButton(Context context, KsTheme theme, String text, float scale, final Runnable action) {
+        TextView button = new TextView(context);
+        button.setText(text);
+        button.setGravity(Gravity.CENTER);
+        theme.stylePill(button, false);
+        theme.styleText(button, Math.round(26 * scale), 500, "onSurface");
+        button.setTextColor(0xE6FFFFFF);
+        button.setPadding(theme.px(Math.round(28 * scale)), theme.px(Math.round(14 * scale)),
+            theme.px(Math.round(28 * scale)), theme.px(Math.round(14 * scale)));
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) { action.run(); }
+        });
+        return button;
+    }
+
     /** Main thread. Redraws every Bedside view alive. */
     private void renderBedsides() {
         main.post(new Runnable() {
@@ -569,6 +688,13 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         }
     }
 
+    /** Gap between two Bedside buttons, wide enough that a double tap stays on one. */
+    private View space(Context context, KsTheme theme, float scale) {
+        View gap = new View(context);
+        gap.setLayoutParams(new LinearLayout.LayoutParams(theme.px(Math.round(22 * scale)), 1));
+        return gap;
+    }
+
     private View buildBedside(Context context, KsTheme theme) {
         android.util.DisplayMetrics metrics = context.getResources().getDisplayMetrics();
         float scale = Math.max(0.5f, Math.min(1.5f, (metrics.heightPixels / metrics.density) / 480f));
@@ -588,10 +714,54 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         time.setFormat24Hour("HH:mm");
         time.setFormat12Hour("HH:mm");
         time.setGravity(Gravity.CENTER);
-        theme.styleText(time, Math.round(190 * scale), 300, "onSurface");
+        boolean music = musicActive();
+        boolean lightsOn = !lightsOn().isEmpty();
+        boolean controls = music || lightsOn;
+        theme.styleText(time, Math.round((controls ? 150 : 190) * scale), 300, "onSurface");
         time.setTextColor(0xE6FFFFFF);
         time.setIncludeFontPadding(false);
         column.addView(time);
+        if (music) {
+            String title = mediaTitle.isEmpty() ? "" : mediaArtist.isEmpty() ? mediaTitle : mediaArtist + " – " + mediaTitle;
+            if (!title.isEmpty()) {
+                TextView now = smallText(context, theme, title, 22 * scale, 4 * scale);
+                now.setMaxLines(1);
+                now.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                now.setMaxWidth(Math.round(metrics.widthPixels * 0.85f));
+                now.setTextColor(0xB3FFFFFF);
+                column.addView(now);
+            }
+        }
+        if (controls) {
+            LinearLayout row = new LinearLayout(context);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER);
+            final String player = playerEntity;
+            if (music) {
+                row.addView(controlButton(context, theme, builtin("quieter", language), scale, new Runnable() {
+                    @Override public void run() { callHa("media_player", "volume_down", Collections.singletonList(player)); }
+                }));
+                row.addView(space(context, theme, scale));
+                boolean paused = "paused".equals(haStates.get(player));
+                row.addView(controlButton(context, theme, builtin(paused ? "play" : "pause", language), scale, new Runnable() {
+                    @Override public void run() { callHa("media_player", "media_play_pause", Collections.singletonList(player)); }
+                }));
+                row.addView(space(context, theme, scale));
+                row.addView(controlButton(context, theme, builtin("louder", language), scale, new Runnable() {
+                    @Override public void run() { callHa("media_player", "volume_up", Collections.singletonList(player)); }
+                }));
+            }
+            if (music && lightsOn) row.addView(space(context, theme, scale * 2));
+            if (lightsOn) {
+                row.addView(controlButton(context, theme, builtin("lights-off", language), scale, new Runnable() {
+                    @Override public void run() { callHa("light", "turn_off", lightsOn()); }
+                }));
+            }
+            LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            rowParams.topMargin = theme.px(Math.round(14 * scale));
+            column.addView(row, rowParams);
+        }
         root.addView(column, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
         return root;

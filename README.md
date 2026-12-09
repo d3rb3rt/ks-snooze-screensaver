@@ -32,6 +32,10 @@ A Kiosk Satellite plugin. While an alarm rings, a tap anywhere on the screen sno
 
 The plugin publishes its own screensaver, **Bedside clock** (Settings > Screensaver > Screensaver mode). It shows date and time and, while an alarm rings or is snoozed, the same ring view as the overlay below: snooze label and count, the countdown while snoozed and the Stop alarm button. With **Take alarms over on the Bedside clock** on (default) and Kiosk Satellite 2026.12.10 or newer, KS keeps its own alarm screen away, so this one screensaver does it all. A double tap closes the screensaver; the alarm then rings on KS's own screen. On older KS, or with another screensaver, the overlay described above still works over the Clock or Weather Mood screensaver with **Let alarms take over**.
 
+### Music and light buttons
+
+On the Bedside clock screensaver the plugin can show buttons under the time (Home Assistant connection needed). **Music player** (Bedside clock group): while it plays or is paused, a line with artist and title and the buttons Quieter, Pause (Play while paused) and Louder appear. **Lights for the Lights off button**: entity IDs separated by commas; while one of them is on, a Lights off button turns off those that are on. Single taps reach the buttons, a double tap still closes the screensaver, so the buttons are spaced apart. While an alarm rings or is snoozed the ring view replaces them.
+
 ## Requirements
 
 Kiosk Satellite 2026.12.3 or newer. The plugin needs the `overlay`, `host.read`, `host.control`, `entities` and `ha` capabilities (`entities` for the Maximum snoozes number, `ha` only for speech through Home Assistant).
