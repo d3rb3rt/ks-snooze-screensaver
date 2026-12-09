@@ -110,6 +110,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
             return;
         }
         host.subscribe("device.key");
+        publishBedside();
         publishMax();
         host.executeCommand("getAlarmState", Collections.<String, Object>emptyMap(), new PluginHost.CommandCallback() {
             @Override public void onResult(boolean ok, Object data, String error) {
@@ -443,6 +444,56 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         } catch (RuntimeException failure) {
             current.log("snooze-screensaver: speaking failed: " + failure);
         }
+    }
+
+
+    /** Prototype: the plugin's own screensaver, so one screensaver can show the clock and the ring. */
+    private void publishBedside() {
+        PluginHost current = host;
+        if (current == null) return;
+        try {
+            current.publishScreensaverView("bedside", "Bedside clock", new OverlayFactory() {
+                @Override public View create(Context context, KsTheme theme) {
+                    return buildBedside(context, theme);
+                }
+            }, true);
+        } catch (RuntimeException | LinkageError unsupported) {
+            current.log("snooze-screensaver: native screensaver unavailable: " + unsupported);
+        }
+    }
+
+    private View buildBedside(Context context, KsTheme theme) {
+        android.util.DisplayMetrics metrics = context.getResources().getDisplayMetrics();
+        float scale = Math.max(0.5f, Math.min(1.5f, (metrics.heightPixels / metrics.density) / 480f));
+        FrameLayout root = new FrameLayout(context);
+        root.setBackgroundColor(Color.BLACK);
+        LinearLayout column = new LinearLayout(context);
+        column.setOrientation(LinearLayout.VERTICAL);
+        column.setGravity(Gravity.CENTER_HORIZONTAL);
+        TextClock date = new TextClock(context);
+        date.setFormat24Hour("EEEE, d. MMMM");
+        date.setFormat12Hour("EEEE, d. MMMM");
+        date.setGravity(Gravity.CENTER);
+        theme.styleText(date, Math.round(30 * scale), 400, "onSurface");
+        date.setTextColor(0xB3FFFFFF);
+        column.addView(date);
+        TextClock time = new TextClock(context);
+        time.setFormat24Hour("HH:mm");
+        time.setFormat12Hour("HH:mm");
+        time.setGravity(Gravity.CENTER);
+        theme.styleText(time, Math.round(110 * scale), 300, "onSurface");
+        time.setTextColor(0xE6FFFFFF);
+        time.setIncludeFontPadding(false);
+        column.addView(time);
+        TextView note = new TextView(context);
+        note.setText("Bedside prototype");
+        note.setGravity(Gravity.CENTER);
+        theme.styleText(note, Math.round(20 * scale), 400, "onSurface");
+        note.setTextColor(0x80FFFFFF);
+        column.addView(note);
+        root.addView(column, new FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        return root;
     }
 
     /** Maximum snoozes as a number entity, so Home Assistant (a dashboard button) can read and set it. */

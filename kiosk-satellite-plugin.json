@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "snooze-screensaver",
   "name": "Snooze Screensaver",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
@@ -15,7 +15,8 @@
     "host.read",
     "host.control",
     "entities",
-    "ha"
+    "ha",
+    "screensaver"
   ],
   "settings": [
     {

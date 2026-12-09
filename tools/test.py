@@ -17,7 +17,7 @@ assert entry.is_file(), f'entry class source missing: {entry}'
 keys = [s['key'] for s in manifest['settings']]
 assert len(keys) == len(set(keys)), 'duplicate setting keys'
 for capability in manifest['capabilities']:
-    assert capability in {'overlay', 'host.read', 'host.control', 'ha', 'entities', 'dashboard.card', 'dashboard.template'}, capability
+    assert capability in {'overlay', 'host.read', 'host.control', 'ha', 'entities', 'dashboard.card', 'dashboard.template', 'screensaver'}, capability
 
 dash = manifest.get('dashboard', {})
 for kind, field in (('cards', 'template'), ('templates', 'template')):
