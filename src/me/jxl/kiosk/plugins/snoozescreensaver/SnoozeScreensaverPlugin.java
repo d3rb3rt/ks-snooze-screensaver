@@ -655,7 +655,11 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         TextView button = new TextView(context);
         button.setText(text);
         button.setGravity(Gravity.CENTER);
-        theme.stylePill(button, false);
+        GradientDrawable pill = new GradientDrawable();
+        pill.setCornerRadius(theme.px(100));
+        pill.setColor(0x26FFFFFF);
+        pill.setStroke(theme.px(1), 0x40FFFFFF);
+        button.setBackground(pill);
         theme.styleText(button, Math.round(26 * scale), 500, "onSurface");
         button.setTextColor(0xE6FFFFFF);
         button.setPadding(theme.px(Math.round(28 * scale)), theme.px(Math.round(14 * scale)),
