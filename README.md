@@ -30,11 +30,11 @@ A Kiosk Satellite plugin. While an alarm rings, a tap anywhere on the screen sno
 
 ## Requirements
 
-Kiosk Satellite 2026.12.3 or newer (native dashboard cards). The plugin needs the `overlay`, `host.read`, `host.control`, `entities` and `ha` capabilities (`entities` for the Maximum snoozes number, `ha` only for speech through Home Assistant).
+Kiosk Satellite 2026.12.3 or newer. The plugin needs the `overlay`, `host.read`, `host.control`, `entities` and `ha` capabilities (`entities` for the Maximum snoozes number, `ha` only for speech through Home Assistant).
 
-## Native alarm page (v4.4.0)
+## Dashboard cards
 
-The plugin brings a native dashboard card, **Wecker-Liste** (`plugin:snooze-screensaver/alarm-list`), and the dashboard template **Wecker-Seite**. The card lists the kiosk's alarms from a Home Assistant sensor (`sensor.wecker_uhr_<clock>`, attribute `alarms`) with a switch per alarm. Create the page under **Settings > Native Dashboards > Start from template**; set the card's **Uhr** setting to `albert` or `natascha`.
+Since 5.0.0 the plugin brings no dashboard cards. The alarm clock card, the music and actions cards and the alarm page template are in their own plugin, [Bedside Clock](https://github.com/d3rb3rt/ks-alarm-clock-card).
 
 ## Build
 
