@@ -13,6 +13,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextClock;
 import android.widget.TextView;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -20,6 +21,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.Iterator;
+import java.util.List;
 import org.json.JSONObject;
 import me.jxl.kiosk.plugins.KioskPlugin;
 import me.jxl.kiosk.plugins.KsTheme;
@@ -39,8 +41,8 @@ import me.jxl.kiosk.plugins.PluginHost;
  */
 public final class SnoozeScreensaverPlugin implements KioskPlugin {
     static final String OVERLAY = "ring";
-    static final String REQUIREMENT = "Needs the Clock or Weather Mood screensaver with Let alarms take over. "
-        + "Without it, KS's own alarm screen covers this plugin.";
+    static final String REQUIREMENT = "Choose Bedside clock as the screensaver mode (KS 2026.12.10 or newer), or the "
+        + "Clock or Weather Mood screensaver with Let alarms take over. Otherwise KS's own alarm screen covers this plugin.";
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private volatile PluginHost host;
@@ -80,6 +82,17 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
     private volatile int lastVolume = 60;
 
     private volatile boolean showing;
+    /** Setting: let the Bedside clock screensaver take the alarm over (needs KS 2026.12.10 or newer). */
+    private volatile boolean takeOver = true;
+    /** The screensaver was published with the take-over flag, so KS keeps its own alarm view away from it. */
+    private volatile boolean flagged;
+    /** Mode in use, from getScreensaverMode; empty when unknown. */
+    private volatile String currentMode = "";
+    /** Bedside views alive right now. Main thread only. */
+    private final List<FrameLayout> bedsideViews = new ArrayList<FrameLayout>();
+    /** The ring is drawn on the Bedside screensaver, not in an overlay. */
+    private volatile boolean ringOnBedside;
+    static final String BEDSIDE_MODE = "plugin:snooze-screensaver:bedside";
     /** Inputs before this time (ms) are ignored: the pause right after a snooze. */
     private volatile long quietUntil;
     /** Main thread only: a touch or a key is held down; it snoozes on release unless the hold stopped. */
@@ -111,6 +124,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         }
         host.subscribe("device.key");
         publishBedside();
+        refreshMode(null);
         publishMax();
         host.executeCommand("getAlarmState", Collections.<String, Object>emptyMap(), new PluginHost.CommandCallback() {
             @Override public void onResult(boolean ok, Object data, String error) {
@@ -133,6 +147,9 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         String nextHint = pick(text(settings.get("hint")), "hint");
         String nextLabel = pick(text(settings.get("snoozeLabel")), "label");
         if (nextLabel.isEmpty()) nextLabel = builtin("label", language);
+        boolean nextTake = !Boolean.FALSE.equals(settings.get("takeOver"));
+        boolean takeChanged = nextTake != takeOver;
+        takeOver = nextTake;
         boolean nextClock = !Boolean.FALSE.equals(settings.get("showClock"));
         boolean textChanged = !nextHint.equals(hint) || !nextLabel.equals(label) || nextClock != showClock;
         hint = nextHint;
@@ -154,6 +171,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         tapVolume = percent(settings.get("tapVolume"), 30);
         stopVolume = percent(settings.get("stopVolume"), 60);
         lastVolume = percent(settings.get("lastVolume"), 60);
+        if (takeChanged) publishBedside();
         if ((textChanged || maxChanged) && showing) refresh();
         // Shown in red on purpose: the plugin cannot read whether the screensaver takes over alarms.
         host.status(REQUIREMENT, true);
@@ -298,11 +316,52 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
             count = 0;
             ringAt = "";
         }
-        // The overlay stays while snoozed: it shows when the alarm rings again and a stop button.
-        boolean active = "ringing".equals(nextPhase) || "snoozed".equals(nextPhase);
+        // The ring stays while snoozed: it shows when the alarm rings again and a stop button.
+        final boolean active = "ringing".equals(nextPhase) || "snoozed".equals(nextPhase);
+        final boolean wasStopped = stopped;
+        if (active && "idle".equals(previous)) {
+            // A new alarm: ask which screensaver is in use before deciding where the ring is drawn.
+            refreshMode(new Runnable() {
+                @Override public void run() { route(true, false); }
+            });
+        } else {
+            route(active, wasStopped);
+        }
+    }
+
+    /** Where the ring goes: onto the Bedside screensaver when it is the mode in use and KS keeps its alarm view away. */
+    private synchronized void route(boolean active, boolean stopped) {
+        boolean bedside = flagged && takeOver && (BEDSIDE_MODE.equals(currentMode) || ringOnBedside);
+        if (bedside) {
+            if (active || stopped) ringOnBedside = true;
+            else if (!stoppedView) ringOnBedside = false;
+            if (active) { showing = true; stoppedView = false; main.removeCallbacks(stoppedHide); }
+            else if (stopped) { showing = true; stoppedView = true; main.removeCallbacks(stoppedHide); main.postDelayed(stoppedHide, STOPPED_MS); }
+            else if (!stoppedView) { showing = false; }
+            renderBedsides();
+            return;
+        }
         if (active) show();
         else if (stopped) showStopped();
         else if (showing && !stoppedView) hide();
+    }
+
+    /** Reads the screensaver mode in use. Runs the callback, if any, afterwards, also when the lookup fails. */
+    private void refreshMode(final Runnable then) {
+        final PluginHost current = host;
+        if (current == null) { if (then != null) then.run(); return; }
+        try {
+            current.executeCommand("getScreensaverMode", Collections.<String, Object>emptyMap(), new PluginHost.CommandCallback() {
+                @Override public void onResult(boolean ok, Object data, String error) {
+                    if (ok && data instanceof Map) currentMode = text(asMap(data).get("mode"));
+                    else currentMode = "";
+                    if (then != null) then.run();
+                }
+            });
+        } catch (RuntimeException failure) {
+            currentMode = "";
+            if (then != null) then.run();
+        }
     }
 
     /** ISO 8601 times such as 2026-11-23T19:45:00.123Z; 0 for null or anything else. */
@@ -447,18 +506,66 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
     }
 
 
-    /** Prototype: the plugin's own screensaver, so one screensaver can show the clock and the ring. */
+    /**
+     * The Bedside clock screensaver: date and time, and while an alarm rings or is snoozed the same ring view as the
+     * overlay, so one screensaver does both. With KS 2026.12.10 or newer it takes the alarm over (the flag).
+     */
     private void publishBedside() {
         PluginHost current = host;
         if (current == null) return;
-        try {
-            current.publishScreensaverView("bedside", "Bedside clock", new OverlayFactory() {
-                @Override public View create(Context context, KsTheme theme) {
-                    return buildBedside(context, theme);
+        OverlayFactory factory = new OverlayFactory() {
+            @Override public View create(Context context, KsTheme theme) {
+                FrameLayout box = new FrameLayout(context);
+                box.setBackgroundColor(Color.BLACK);
+                box.setTag(theme);
+                bedsideViews.add(box);
+                renderBedside(box);
+                return box;
+            }
+            @Override public void onDestroy(View view) {
+                bedsideViews.remove(view);
+                if (bedsideViews.isEmpty() && ringOnBedside) {
+                    // The screensaver was closed (double tap): KS rings on its own view, and so no overlay of ours.
+                    startTicker(null);
                 }
-            }, true);
+            }
+        };
+        flagged = false;
+        try {
+            if (takeOver) {
+                current.publishScreensaverView("bedside", "Bedside clock", factory, true, true);
+                flagged = true;
+                return;
+            }
+        } catch (RuntimeException | LinkageError olderHost) {
+            current.log("snooze-screensaver: alarm take-over unavailable, publishing without it: " + olderHost);
+        }
+        try {
+            current.publishScreensaverView("bedside", "Bedside clock", factory, true);
         } catch (RuntimeException | LinkageError unsupported) {
             current.log("snooze-screensaver: native screensaver unavailable: " + unsupported);
+        }
+    }
+
+    /** Main thread. Redraws every Bedside view alive. */
+    private void renderBedsides() {
+        main.post(new Runnable() {
+            @Override public void run() {
+                for (FrameLayout box : new ArrayList<FrameLayout>(bedsideViews)) renderBedside(box);
+            }
+        });
+    }
+
+    /** Main thread. The clock, or the ring view while the alarm rings, is snoozed or has just been stopped. */
+    private void renderBedside(FrameLayout box) {
+        box.removeAllViews();
+        KsTheme theme = (KsTheme) box.getTag();
+        boolean ring = ringOnBedside && (stoppedView || "ringing".equals(phase) || "snoozed".equals(phase));
+        if (ring) {
+            box.addView(ringView(box.getContext(), theme));
+        } else {
+            startTicker(null);
+            box.addView(buildBedside(box.getContext(), theme));
         }
     }
 
@@ -485,12 +592,6 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         time.setTextColor(0xE6FFFFFF);
         time.setIncludeFontPadding(false);
         column.addView(time);
-        TextView note = new TextView(context);
-        note.setText("Bedside prototype");
-        note.setGravity(Gravity.CENTER);
-        theme.styleText(note, Math.round(20 * scale), 400, "onSurface");
-        note.setTextColor(0x80FFFFFF);
-        column.addView(note);
         root.addView(column, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
         return root;
@@ -589,7 +690,8 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
     }
 
     private void refresh() {
-        if (showing && !stoppedView) show();
+        if (ringOnBedside) renderBedsides();
+        else if (showing && !stoppedView) show();
     }
 
     /** A short "Alarm stopped" view after a stop, before the screen returns to normal. */
@@ -605,11 +707,10 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         } catch (LinkageError olderHost) {
             // Older KS versions have no layers.
         }
-        final boolean shownClock = showClock;
         try {
             current.showOverlay(OVERLAY, spec, new OverlayFactory() {
                 @Override public View create(Context context, KsTheme theme) {
-                    return build(context, theme, shownClock, builtin("stopped", language), "", "", false, false);
+                    return ringView(context, theme);
                 }
             });
             main.postDelayed(stoppedHide, STOPPED_MS);
@@ -632,25 +733,10 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         } catch (LinkageError olderHost) {
             // Older KS versions have no layers: the overlay then draws over the dashboard only.
         }
-        boolean snoozed = "snoozed".equals(phase);
-        String left = maxSnooze > 0 ? builtin("left", language).replace("{left}", String.valueOf(Math.max(0, maxSnooze - count))) : "";
-        final String shownHint;
-        final String shownLabel;
-        final String shownPre = snoozed ? builtin("next", language) : "";
-        // The stop button: while snoozed, and while ringing once no snooze is left.
-        final boolean stopButton = snoozed || atLimit();
-        if (snoozed) {
-            shownLabel = countdown();
-            shownHint = left;
-        } else {
-            shownLabel = count > 0 ? label + " ×" + count : label;
-            shownHint = atLimit() ? builtin("last-hint", language) : hint;
-        }
-        final boolean shownClock = showClock;
         try {
             current.showOverlay(OVERLAY, spec, new OverlayFactory() {
                 @Override public View create(Context context, KsTheme theme) {
-                    return build(context, theme, shownClock, shownLabel, shownPre, shownHint, stopButton, snoozed);
+                    return ringView(context, theme);
                 }
             });
         } catch (RuntimeException failure) {
@@ -658,10 +744,35 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         }
     }
 
+    /** The ring view for the current state: ringing, snoozed or the short "stopped" view. */
+    private View ringView(Context context, KsTheme theme) {
+        if (stoppedView) return build(context, theme, showClock, builtin("stopped", language), "", "", false, false);
+        boolean snoozed = "snoozed".equals(phase);
+        String left = maxSnooze > 0 ? builtin("left", language).replace("{left}", String.valueOf(Math.max(0, maxSnooze - count))) : "";
+        String shownHint;
+        String shownLabel;
+        String shownPre = snoozed ? builtin("next", language) : "";
+        // The stop button: while snoozed, and while ringing once no snooze is left.
+        boolean stopButton = snoozed || atLimit();
+        if (snoozed) {
+            shownLabel = countdown();
+            shownHint = left;
+        } else {
+            shownLabel = count > 0 ? label + " ×" + count : label;
+            shownHint = atLimit() ? builtin("last-hint", language) : hint;
+        }
+        return build(context, theme, showClock, shownLabel, shownPre, shownHint, stopButton, snoozed);
+    }
+
     private void hide() {
         showing = false;
         stoppedView = false;
         main.removeCallbacks(stoppedHide);
+        if (ringOnBedside) {
+            ringOnBedside = false;
+            main.post(new Runnable() { @Override public void run() { cancelHold(); pressed = false; renderBedsides(); } });
+            return;
+        }
         main.post(new Runnable() { @Override public void run() { cancelHold(); pressed = false; startTicker(null); } });
         PluginHost current = host;
         if (current != null) current.hideOverlay(OVERLAY);
@@ -804,7 +915,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         if (view == null) return;
         ticker = new Runnable() {
             @Override public void run() {
-                if (ticker != this || !showing || !"snoozed".equals(phase)) return;
+                if (ticker != this || !(showing || ringOnBedside) || !"snoozed".equals(phase)) return;
                 view.setText(countdown());
                 long left = snoozedUntil - System.currentTimeMillis();
                 // Next tick just after the next full second of the countdown.

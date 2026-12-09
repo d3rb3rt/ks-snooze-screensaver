@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "snooze-screensaver",
   "name": "Snooze Screensaver",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
   "entryClass": "me.jxl.kiosk.plugins.snoozescreensaver.SnoozeScreensaverPlugin",
-  "description": "While an alarm rings, a black screen shows the time, the snooze count and a hint; a tap anywhere snoozes. While snoozed the screen stays, shows when the alarm rings again and a Stop alarm button; only that button reacts. A short key press snoozes, holding a stop key always stops. Right after a snooze inputs are ignored for a short pause. Counts and limits snoozes and says a short text after each step. Works without Home Assistant; speech uses KS's alarm voice or, with its own volume, a Home Assistant action. Needs the Clock or Weather Mood screensaver with Let alarms take over: KS's own alarm screen covers plugin overlays.",
+  "description": "Bedside clock screensaver plus alarm screen: the screensaver shows date and time and, while an alarm rings, the time, the snooze count and a hint; a tap snoozes. While snoozed it shows when the alarm rings again and a Stop alarm button. Needs KS 2026.12.10 or newer for the take-over; on older KS use the Clock or Weather Mood screensaver with Let alarms take over, over which this plugin draws an overlay. Short key press snoozes, holding a stop key stops. Counts and limits snoozes and speaks a short text after each step. Works without Home Assistant.",
   "author": "d3rb3rt",
   "license": "MIT",
   "capabilities": [
@@ -16,9 +16,18 @@
     "host.control",
     "entities",
     "ha",
-    "screensaver"
+    "screensaver",
+    "screensaver.mode"
   ],
   "settings": [
+    {
+      "key": "takeOver",
+      "type": "boolean",
+      "title": "Take alarms over on the Bedside clock",
+      "default": true,
+      "group": "Alarm",
+      "description": "With the Bedside clock screensaver in use, the ring and the snooze draw on it and KS's own alarm screen stays away (KS 2026.12.10 or newer). A double tap closes the screensaver; the alarm then rings on KS's own screen."
+    },
     {
       "key": "snoozeLabel",
       "type": "string",

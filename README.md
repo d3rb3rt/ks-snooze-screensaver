@@ -28,6 +28,10 @@ A Kiosk Satellite plugin. While an alarm rings, a tap anywhere on the screen sno
 | Volume of snooze / stop / last snooze text | Per text, percent of the Alarm volume (KS 2026.11.31+); with Home Assistant speech the announce volume |
 | Text on snooze (tap) / stop / last snooze | Texts said after a snooze, after a stop and on the last allowed snooze |
 
+## Bedside clock screensaver (5.2.0)
+
+The plugin publishes its own screensaver, **Bedside clock** (Settings > Screensaver > Screensaver mode). It shows date and time and, while an alarm rings or is snoozed, the same ring view as the overlay below: snooze label and count, the countdown while snoozed and the Stop alarm button. With **Take alarms over on the Bedside clock** on (default) and Kiosk Satellite 2026.12.10 or newer, KS keeps its own alarm screen away, so this one screensaver does it all. A double tap closes the screensaver; the alarm then rings on KS's own screen. On older KS, or with another screensaver, the overlay described above still works over the Clock or Weather Mood screensaver with **Let alarms take over**.
+
 ## Requirements
 
 Kiosk Satellite 2026.12.3 or newer. The plugin needs the `overlay`, `host.read`, `host.control`, `entities` and `ha` capabilities (`entities` for the Maximum snoozes number, `ha` only for speech through Home Assistant).

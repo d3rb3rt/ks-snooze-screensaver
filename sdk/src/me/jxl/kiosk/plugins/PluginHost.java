@@ -95,6 +95,13 @@ public interface PluginHost {
      * screensaver. Draw your own hint, such as "Double tap to close". Older KS releases throw.
      */
     default void publishScreensaverView(String key, String title, OverlayFactory factory, boolean touch) { throw new UnsupportedOperationException("Touch screensavers are unavailable"); }
+    /**
+     * SDK 1, screensaver. As above; with takeAlarms true (needs touch and host.control) a ringing alarm and a sunrise
+     * show on this screensaver while it is the mode in use, and KS keeps its own alarm view away. The view draws the
+     * alarm itself. A double tap closes it and the alarm then rings on KS's own view. KS before 2026.12.10 throws
+     * UnsupportedOperationException or LinkageError.
+     */
+    default void publishScreensaverView(String key, String title, OverlayFactory factory, boolean touch, boolean takeAlarms) { throw new UnsupportedOperationException("Alarm take-over is unavailable"); }
     /** SDK 1, screensaver. Remove a renderer. KS retains the session with a black background. */
     default void removeScreensaver(String key) { throw new UnsupportedOperationException("Screensavers are unavailable"); }
     /**
