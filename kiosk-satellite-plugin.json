@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "snooze-screensaver",
   "name": "Snooze Screensaver",
-  "version": "5.5.2",
+  "version": "5.6.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
@@ -267,6 +267,14 @@
       "unit": "min",
       "group": "Bedside clock",
       "description": "Shows a plain black screen once night mode has lasted this long, and the clock again when the room brightens or the screen is touched. 0 keeps the clock on."
+    },
+    {
+      "key": "wakeFromBlack",
+      "type": "boolean",
+      "title": "Touch wakes to the clock",
+      "default": true,
+      "group": "Bedside clock",
+      "description": "A touch on the black screen brings the clock back instead of closing the screensaver. The black countdown starts over."
     }
   ]
 }

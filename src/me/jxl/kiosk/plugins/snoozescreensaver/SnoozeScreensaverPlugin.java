@@ -100,6 +100,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
     private volatile int nightLux = 5;
     private volatile int nightColor = 0xFFFFB300;
     private volatile int nightOffMinutes;
+    private volatile boolean wakeFromBlack = true;
     private volatile int nightFrom = 22;
     private volatile int nightTo = 9;
     /** Whether the time window was open at the last check. */
@@ -192,6 +193,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         nightColor = parseColor(text(settings.get("nightTint")), 0xFFFFB300);
         Object off = settings.get("nightOffMinutes");
         nightOffMinutes = off instanceof Number ? Math.max(0, Math.min(20, ((Number) off).intValue())) : 0;
+        wakeFromBlack = !Boolean.FALSE.equals(settings.get("wakeFromBlack"));
         Object from = settings.get("nightFrom");
         nightFrom = from instanceof Number ? Math.max(0, Math.min(23, ((Number) from).intValue())) : 22;
         Object to = settings.get("nightTo");
@@ -752,7 +754,17 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         }
         // A single tap closes the screensaver, as on KS's own screensavers.
         root.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View view) { command("stopScreensaver", Collections.<String, Object>emptyMap()); }
+            @Override public void onClick(View view) {
+                if (wakeFromBlack && night() && blackScreen) {
+                    // Back to the clock, not to the dashboard; the black countdown starts over.
+                    blackScreen = false;
+                    main.removeCallbacks(blackTask);
+                    if (nightOffMinutes > 0) main.postDelayed(blackTask, nightOffMinutes * 60000L);
+                    renderBedsides();
+                } else {
+                    command("stopScreensaver", Collections.<String, Object>emptyMap());
+                }
+            }
         });
         return root;
     }
