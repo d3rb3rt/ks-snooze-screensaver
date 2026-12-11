@@ -189,7 +189,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         boolean nextNight = Boolean.TRUE.equals(settings.get("nightMode"));
         Object lux = settings.get("nightLux");
         nightLux = lux instanceof Number ? Math.max(0, Math.min(20, ((Number) lux).intValue())) : 5;
-        nightColor = parseColor(text(settings.get("nightColor")), 0xFFFFB300);
+        nightColor = parseColor(text(settings.get("nightTint")), 0xFFFFB300);
         Object off = settings.get("nightOffMinutes");
         nightOffMinutes = off instanceof Number ? Math.max(0, Math.min(20, ((Number) off).intValue())) : 0;
         Object from = settings.get("nightFrom");

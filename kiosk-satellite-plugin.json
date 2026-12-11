@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "snooze-screensaver",
   "name": "Snooze Screensaver",
-  "version": "5.5.1",
+  "version": "5.5.2",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
@@ -249,7 +249,7 @@
       "description": "At or below this light level the clock takes the night color."
     },
     {
-      "key": "nightColor",
+      "key": "nightTint",
       "type": "color",
       "title": "Night color",
       "default": "#FFB300",
