@@ -100,6 +100,17 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
     private volatile int nightLux = 5;
     private volatile int nightColor = 0xFF822222;
     private volatile int nightOffMinutes;
+    private volatile int nightFrom = 22;
+    private volatile int nightTo = 9;
+    /** Whether the time window was open at the last check. */
+    private boolean windowOpen = true;
+    private final Runnable windowCheck = new Runnable() {
+        @Override public void run() {
+            boolean open = inWindow();
+            if (open != windowOpen) { windowOpen = open; onNightChange(); }
+            main.postDelayed(this, 20000L);
+        }
+    };
     /** Night mode has lasted long enough: the screensaver shows plain black. */
     private volatile boolean blackScreen;
     private final Runnable blackTask = new Runnable() {
@@ -177,10 +188,17 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         if (nextLabel.isEmpty()) nextLabel = builtin("label", language);
         boolean nextNight = Boolean.TRUE.equals(settings.get("nightMode"));
         Object lux = settings.get("nightLux");
-        nightLux = lux instanceof Number ? Math.max(1, Math.min(100, ((Number) lux).intValue())) : 5;
+        nightLux = lux instanceof Number ? Math.max(0, Math.min(20, ((Number) lux).intValue())) : 5;
         nightColor = parseColor(text(settings.get("nightColor")), 0xFF822222);
         Object off = settings.get("nightOffMinutes");
-        nightOffMinutes = off instanceof Number ? Math.max(0, Math.min(60, ((Number) off).intValue())) : 0;
+        nightOffMinutes = off instanceof Number ? Math.max(0, Math.min(20, ((Number) off).intValue())) : 0;
+        Object from = settings.get("nightFrom");
+        nightFrom = from instanceof Number ? Math.max(0, Math.min(23, ((Number) from).intValue())) : 22;
+        Object to = settings.get("nightTo");
+        nightTo = to instanceof Number ? Math.max(0, Math.min(23, ((Number) to).intValue())) : 9;
+        windowOpen = inWindow();
+        main.removeCallbacks(windowCheck);
+        main.postDelayed(windowCheck, 20000L);
         boolean nightChanged = nextNight != nightEnabled;
         nightEnabled = nextNight;
         if (nightChanged) publishNight();
@@ -611,8 +629,15 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         }
     }
 
+    /** The hours in which night mode may apply; the same hour twice means the whole day. */
+    private boolean inWindow() {
+        int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        if (nightFrom == nightTo) return true;
+        return nightFrom < nightTo ? hour >= nightFrom && hour < nightTo : hour >= nightFrom || hour < nightTo;
+    }
+
     private boolean night() {
-        return nightEnabled && dark;
+        return nightEnabled && dark && inWindow();
     }
 
     /** A light reading: dark at or below the level, light again a little above it. */
