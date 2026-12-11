@@ -98,7 +98,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
     private volatile boolean nightEnabled;
     private volatile boolean dark;
     private volatile int nightLux = 5;
-    private volatile int nightColor = 0xFF822222;
+    private volatile int nightColor = 0xFFFFB300;
     private volatile int nightOffMinutes;
     private volatile int nightFrom = 22;
     private volatile int nightTo = 9;
@@ -189,7 +189,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
         boolean nextNight = Boolean.TRUE.equals(settings.get("nightMode"));
         Object lux = settings.get("nightLux");
         nightLux = lux instanceof Number ? Math.max(0, Math.min(20, ((Number) lux).intValue())) : 5;
-        nightColor = parseColor(text(settings.get("nightColor")), 0xFF822222);
+        nightColor = parseColor(text(settings.get("nightColor")), 0xFFFFB300);
         Object off = settings.get("nightOffMinutes");
         nightOffMinutes = off instanceof Number ? Math.max(0, Math.min(20, ((Number) off).intValue())) : 0;
         Object from = settings.get("nightFrom");
@@ -236,6 +236,7 @@ public final class SnoozeScreensaverPlugin implements KioskPlugin {
     /** "R,G,B" or "#RRGGBB"; the fallback for anything else. */
     static int parseColor(String text, int fallback) {
         try {
+            if (text.startsWith("#") && text.length() == 9) return 0xFF000000 | Integer.parseInt(text.substring(3), 16);
             if (text.startsWith("#") && text.length() == 7) return 0xFF000000 | Integer.parseInt(text.substring(1), 16);
             String[] parts = text.split("\\s*,\\s*");
             if (parts.length == 3) {

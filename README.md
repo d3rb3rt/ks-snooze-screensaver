@@ -34,7 +34,7 @@ The plugin publishes its own screensaver, **Bedside clock** (Settings > Screensa
 
 ### Night mode
 
-With **Night mode** on, the Bedside clock takes the **Night color** (default `130,34,34`) while the light level is at or below **Light level**, and the corner widgets follow. It comes back when the room is a little brighter than the level. **Black screen at night after** shows plain black once night mode has lasted that long (0 keeps the clock on); a touch closes the screensaver. **Night hours from / until** (default 22 to 9) limit night mode to those hours; the same hour twice means the whole day. Night mode is also a switch in Home Assistant (`Night mode`).
+With **Night mode** on, the Bedside clock takes the **Night color** (color picker, default amber `#FFB300`) while the light level is at or below **Light level**, and the corner widgets follow. It comes back when the room is a little brighter than the level. **Black screen at night after** shows plain black once night mode has lasted that long (0 keeps the clock on); a touch closes the screensaver. **Night hours from / until** (default 22 to 9) limit night mode to those hours; the same hour twice means the whole day. Night mode is also a switch in Home Assistant (`Night mode`).
 
 ## Requirements
 

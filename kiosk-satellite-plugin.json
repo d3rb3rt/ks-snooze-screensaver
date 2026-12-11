@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "snooze-screensaver",
   "name": "Snooze Screensaver",
-  "version": "5.5.0",
+  "version": "5.5.1",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
@@ -250,11 +250,11 @@
     },
     {
       "key": "nightColor",
-      "type": "string",
+      "type": "color",
       "title": "Night color",
-      "default": "130,34,34",
+      "default": "#FFB300",
       "group": "Bedside clock",
-      "description": "Color of the clock and the corner widgets in the dark, as R,G,B or #RRGGBB."
+      "description": "Color of the clock and the corner widgets in the dark."
     },
     {
       "key": "nightOffMinutes",
