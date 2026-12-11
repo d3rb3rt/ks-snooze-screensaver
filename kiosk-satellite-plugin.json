@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "snooze-screensaver",
   "name": "Snooze Screensaver",
-  "version": "5.3.3",
+  "version": "5.4.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
@@ -205,23 +205,44 @@
       "description": "Percent of the alarm volume with the KS alarm voice (needs KS 2026.11.31, else alarm volume). With Home Assistant: announce volume. 0 changes nothing."
     },
     {
-      "key": "playerEntity",
-      "type": "entity",
-      "title": "Music player",
-      "default": "",
-      "domains": [
-        "media_player"
-      ],
+      "key": "nightMode",
+      "type": "boolean",
+      "title": "Night mode",
+      "default": false,
       "group": "Bedside clock",
-      "description": "While this player plays or is paused, the Bedside clock screensaver shows what plays and buttons for quieter, pause and louder."
+      "description": "The Bedside clock takes the night color while the room is dark. Also a switch in Home Assistant, so an automation can limit it to the night hours."
     },
     {
-      "key": "lights",
-      "type": "string",
-      "title": "Lights for the Lights off button",
-      "default": "",
+      "key": "nightLux",
+      "type": "number",
+      "title": "Light level",
+      "default": 5,
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "lx",
       "group": "Bedside clock",
-      "description": "Light entity IDs separated by commas. While one of them is on, the Bedside clock screensaver shows a Lights off button that turns off those that are on. Up to 14."
+      "description": "At or below this light level the clock takes the night color."
+    },
+    {
+      "key": "nightColor",
+      "type": "string",
+      "title": "Night color",
+      "default": "130,34,34",
+      "group": "Bedside clock",
+      "description": "Color of the clock and the corner widgets in the dark, as R,G,B or #RRGGBB."
+    },
+    {
+      "key": "nightOffMinutes",
+      "type": "number",
+      "title": "Black screen at night after",
+      "default": 0,
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "min",
+      "group": "Bedside clock",
+      "description": "Shows a plain black screen once night mode has lasted this long, and the clock again when the room brightens or the screen is touched. 0 keeps the clock on."
     }
   ]
 }
